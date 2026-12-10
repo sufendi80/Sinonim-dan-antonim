@@ -1,0 +1,2873 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PETUALANGAN KATA - MPI Bahasa Indonesia Kelas V SD</title>
+    <!-- Google Fonts: Nunito & Poppins untuk keterbacaan anak SD -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Nunito', 'sans-serif'],
+                        body: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        skykid: '#E0F2FE',
+                        ocean: '#0284C7',
+                        sunshine: '#FACC15',
+                        tangerine: '#F97316',
+                        leaf: '#22C55E',
+                        berry: '#EC4899',
+                        grape: '#8B5CF6'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Gaya Kustom Kartun 3D, Animasi, dan Responsivitas */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #E0F2FE 0%, #FEF9C3 50%, #FFEDD5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        h1, h2, h3, h4, .font-nunito {
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* Tombol 3D Taktil Ramah Anak */
+        .btn-3d {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18), 0 10px 18px rgba(0, 0, 0, 0.12);
+        }
+        .btn-3d:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18), 0 14px 22px rgba(0, 0, 0, 0.15);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18), 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .btn-3d:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Kartu 3D Mengambang */
+        .card-3d {
+            background: #FFFFFF;
+            border-radius: 1.5rem;
+            border: 3px solid #E2E8F0;
+            box-shadow: 0 8px 0 #CBD5E1, 0 14px 24px rgba(15, 23, 42, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .card-3d-hover:hover {
+            transform: translateY(-5px);
+            border-color: #38BDF8;
+            box-shadow: 0 12px 0 #7DD3FC, 0 18px 28px rgba(2, 132, 199, 0.15);
+        }
+
+        /* Animasi Halus */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        @keyframes pulsePop {
+            0% { transform: scale(0.95); opacity: 0; }
+            70% { transform: scale(1.02); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: pulsePop 0.35s ease-out forwards;
+        }
+
+        @keyframes shakeWrong {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shakeWrong 0.4s ease-in-out;
+        }
+
+        /* Input teks dapat diseleksi */
+        input, textarea {
+            user-select: text;
+        }
+
+        /* Scrollbar Rapi */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #93C5FD;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3B82F6;
+        }
+
+        /* Gaya Khusus Cetak LKPD & Sertifikat */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only-area {
+                box-shadow: none !important;
+                border: 2px solid #1E293B !important;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            input, textarea {
+                border: 1px solid #64748B !important;
+                background: #FFFFFF !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col justify-between">
+
+    <!-- Canvas Confetti Perayaan -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- HEADER NAVIGASI UTAMA (Muncul setelah Halaman Pembuka) -->
+    <header id="top-navbar" class="hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-sky-200 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- Logo & Judul -->
+            <button onclick="navigateTo('menu')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-white font-nunito font-black text-xl shadow-md group-hover:scale-105 transition">
+                    📚
+                </div>
+                <div>
+                    <span class="font-nunito font-black text-base sm:text-lg text-sky-700 leading-tight block">PETUALANGAN KATA</span>
+                    <span class="text-[11px] sm:text-xs font-semibold text-orange-500 block">Kelas V SD • SDN 2 Kuripan</span>
+                </div>
+            </button>
+
+            <!-- Status Siswa & Bintang -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Nama Siswa -->
+                <div id="header-student-badge" class="hidden md:flex items-center gap-1.5 bg-sky-50 border-2 border-sky-200 px-3 py-1.5 rounded-full text-xs font-bold text-sky-800">
+                    <span>🎒</span>
+                    <span id="header-student-name">Petualang Cilik</span>
+                </div>
+
+                <!-- Penghitung Bintang -->
+                <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-300 px-3 py-1.5 rounded-full shadow-inner" title="Total Bintang Terkumpul">
+                    <span class="text-base sm:text-lg">⭐</span>
+                    <span id="star-count" class="font-nunito font-black text-amber-800 text-sm sm:text-base">0</span>
+                </div>
+
+                <!-- Tombol Kontrol Audio -->
+                <div class="flex items-center gap-1.5">
+                    <button id="btn-toggle-bgm" onclick="AudioEngine.toggleBGM()" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-700 font-bold text-xs flex items-center gap-1 border-2 border-indigo-200 transition" title="Hidup/Matikan Musik Latar">
+                        <span id="bgm-icon">🎵</span>
+                        <span class="hidden sm:inline" id="bgm-label">Musik: OFF</span>
+                    </button>
+
+                    <button id="btn-toggle-autonarr" onclick="AudioEngine.toggleAutoNarration()" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-700 font-bold text-xs flex items-center gap-1 border-2 border-emerald-200 transition" title="Narasi Suara Otomatis">
+                        <span id="narr-icon">🗣️</span>
+                        <span class="hidden md:inline" id="narr-label">Narasi: ON</span>
+                    </button>
+
+                    <button onclick="AudioEngine.stopSpeech()" class="p-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs border-2 border-rose-200 transition" title="Hentikan Suara Narasi">
+                        🔇
+                    </button>
+                </div>
+
+                <!-- Tombol Beranda & Reset -->
+                <button onclick="navigateTo('menu')" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-nunito font-extrabold text-xs sm:text-sm shadow transition">
+                    🏠 Beranda
+                </button>
+                <button onclick="confirmResetProgress()" class="p-2 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 text-xs font-bold border border-slate-200 transition" title="Reset Progres Belajar">
+                    🔄
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- AREA KONTEN UTAMA -->
+    <main id="app-container" class="flex-grow w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <!-- Konten dirender dinamis oleh JavaScript -->
+    </main>
+
+    <!-- NAVIGASI BAWAH ANTARMENU (Kembali - Beranda - Lanjut) -->
+    <div id="bottom-nav-bar" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 pb-8 no-print">
+        <div class="bg-white/90 backdrop-blur border-2 border-sky-200 rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-3 shadow-md">
+            <button id="btn-prev-menu" onclick="navigateRelative(-1)" class="btn-3d px-4 sm:px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-nunito font-extrabold text-sm sm:text-base flex items-center gap-2">
+                ⬅️ <span>Kembali</span>
+            </button>
+            <button onclick="navigateTo('menu')" class="btn-3d px-4 sm:px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-nunito font-extrabold text-sm sm:text-base flex items-center gap-2">
+                🧭 <span>Menu Utama</span>
+            </button>
+            <button id="btn-next-menu" onclick="navigateRelative(1)" class="btn-3d px-4 sm:px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-nunito font-extrabold text-sm sm:text-base flex items-center gap-2">
+                <span>Lanjut</span> ➡️
+            </button>
+        </div>
+    </div>
+
+    <!-- KARAKTER PEMANDU MELAYANG: KAKA KATA -->
+    <div id="kaka-kata-widget" class="hidden fixed bottom-4 right-4 z-30 flex flex-col items-end max-w-xs sm:max-w-sm no-print">
+        <!-- Balon Ucapan Kaka Kata -->
+        <div id="kaka-speech-bubble" class="mb-2 bg-white border-4 border-amber-400 rounded-2xl p-3.5 shadow-xl relative animate-pop">
+            <div class="flex items-start justify-between gap-2 mb-1">
+                <span class="font-nunito font-black text-xs uppercase tracking-wider text-orange-600 bg-orange-100 px-2 py-0.5 rounded-full">
+                    🤖 Kaka Kata
+                </span>
+                <button onclick="toggleKakaBubble()" class="text-slate-400 hover:text-slate-600 text-xs font-bold px-1" title="Sembunyikan Pesan">✕</button>
+            </div>
+            <p id="kaka-message-text" class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
+                Halo! Aku Kaka Kata. Ayo kita jelajahi dunia sinonim dan antonim bersama-sama!
+            </p>
+            <div class="mt-2 flex items-center gap-2">
+                <button onclick="speakCurrentKakaMessage()" class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 font-bold text-xs flex items-center gap-1 transition">
+                    🔊 Dengarkan
+                </button>
+                <button onclick="AudioEngine.stopSpeech()" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs transition">
+                    ⏹️ Stop
+                </button>
+            </div>
+        </div>
+
+        <!-- Avatar Maskot Kaka Kata (Klik untuk buka/tutup pesan) -->
+        <button onclick="toggleKakaBubble()" class="group relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-b from-amber-300 to-orange-400 p-1 shadow-xl border-4 border-white hover:scale-105 transition focus:outline-none" title="Klik Kaka Kata">
+            <div class="w-full h-full rounded-full bg-sky-100 flex items-center justify-center overflow-hidden">
+                <!-- Ilustrasi SVG Kartun Kaka Kata -->
+                <svg viewBox="0 0 120 120" class="w-full h-full">
+                    <!-- Rambut -->
+                    <path d="M25 55 C22 25, 98 25, 95 55 C95 40, 25 40, 25 55 Z" fill="#1E293B"/>
+                    <circle cx="60" cy="30" r="14" fill="#1E293B"/>
+                    <!-- Wajah -->
+                    <circle cx="60" cy="64" r="30" fill="#FDE68A"/>
+                    <!-- Pipi Merona -->
+                    <circle cx="43" cy="70" r="5" fill="#FCA5A5" opacity="0.7"/>
+                    <circle cx="77" cy="70" r="5" fill="#FCA5A5" opacity="0.7"/>
+                    <!-- Mata Ceria -->
+                    <circle cx="48" cy="60" r="4.5" fill="#0F172A"/>
+                    <circle cx="72" cy="60" r="4.5" fill="#0F172A"/>
+                    <circle cx="49.5" cy="58.5" r="1.5" fill="#FFFFFF"/>
+                    <circle cx="73.5" cy="58.5" r="1.5" fill="#FFFFFF"/>
+                    <!-- Senyum Lebar -->
+                    <path d="M48 73 Q60 85 72 73" stroke="#0F172A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                    <!-- Topi Petualang / Sekolah -->
+                    <path d="M28 44 Q60 22 92 44 Z" fill="#EF4444"/>
+                    <rect x="24" y="42" width="72" height="6" rx="3" fill="#FACC15"/>
+                    <!-- Seragam & Dasi Merah -->
+                    <path d="M30 115 C30 94, 90 94, 90 115 Z" fill="#FFFFFF"/>
+                    <polygon points="60,94 54,108 60,115 66,108" fill="#EF4444"/>
+                </svg>
+            </div>
+            <span class="absolute -top-1 -left-1 bg-emerald-500 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full border-2 border-white shadow">
+                Hai!
+            </span>
+        </button>
+    </div>
+
+    <!-- MODAL KUSTOM (Pengganti alert() & confirm()) -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl border-4 border-sky-300 max-w-md w-full p-6 shadow-2xl animate-pop text-center">
+            <div id="modal-icon" class="text-5xl mb-3">🌟</div>
+            <h3 id="modal-title" class="font-nunito font-black text-2xl text-slate-800 mb-2">Judul Pesan</h3>
+            <p id="modal-body" class="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">Isi pesan di sini.</p>
+            <div id="modal-actions" class="flex items-center justify-center gap-3">
+                <!-- Tombol diisi secara dinamis -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER KECIL -->
+    <footer class="text-center py-4 text-xs text-slate-500 font-medium no-print">
+        MPI Bahasa Indonesia Kelas V SD (Fase C) • Dikembangkan oleh <strong class="text-sky-700">Sufendi, S.Pd.SD.</strong> — SDN 2 Kuripan
+    </footer>
+
+    <!-- JAVASCRIPT LENGKAP APLIKASI MPI PETUALANGAN KATA -->
+    <script>
+        /* =========================================================================
+           1. ENGINE AUDIO & NARASI SUARA BAHASA INDONESIA (Web Speech & Web Audio)
+           ========================================================================= */
+        const AudioEngine = {
+            ctx: null,
+            bgmPlaying: false,
+            bgmTimer: null,
+            autoNarration: true,
+            currentKakaText: "Halo! Selamat datang di Petualangan Kata bersama Kaka Kata!",
+            idVoice: null,
+
+            init() {
+                try {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtx) this.ctx = new AudioCtx();
+                    }
+                    if (this.ctx && this.ctx.state === 'suspended') {
+                        this.ctx.resume();
+                    }
+                } catch (e) {
+                    console.warn("Web Audio API tidak tersedia:", e);
+                }
+                this.loadVoices();
+            },
+
+            loadVoices() {
+                if (!('speechSynthesis' in window)) return;
+                const setVoice = () => {
+                    const voices = window.speechSynthesis.getVoices();
+                    this.idVoice = voices.find(v => v.lang.toLowerCase().includes('id')) || null;
+                };
+                setVoice();
+                window.speechSynthesis.onvoiceschanged = setVoice;
+            },
+
+            speak(text, force = false) {
+                if (!('speechSynthesis' in window)) return;
+                if (!force && !this.autoNarration) return;
+                try {
+                    window.speechSynthesis.cancel();
+                    const cleanText = text.replace(/[^\w\s.,?!;:()\-–—'"]/g, ' ');
+                    const utterance = new SpeechSynthesisUtterance(cleanText);
+                    utterance.lang = 'id-ID';
+                    if (this.idVoice) utterance.voice = this.idVoice;
+                    utterance.rate = 0.96; // Kecepatan ramah anak SD
+                    utterance.pitch = 1.08; // Nada ceria
+                    window.speechSynthesis.speak(utterance);
+                } catch (e) {
+                    console.warn("TTS dilewati:", e);
+                }
+            },
+
+            stopSpeech() {
+                if ('speechSynthesis' in window) {
+                    try {
+                        window.speechSynthesis.cancel();
+                    } catch (e) {}
+                }
+            },
+
+            toggleAutoNarration() {
+                this.autoNarration = !this.autoNarration;
+                if (!this.autoNarration) this.stopSpeech();
+                this.updateUI();
+                showToast(this.autoNarration ? "Narasi otomatis diaktifkan 🗣️" : "Narasi otomatis dimatikan 🔇");
+            },
+
+            // Musik latar lembut berbasis melodi pentatonik ceria (tanpa file eksternal)
+            toggleBGM() {
+                this.init();
+                this.bgmPlaying = !this.bgmPlaying;
+                if (this.bgmPlaying) {
+                    const notes = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 392.00];
+                    let step = 0;
+                    const playStep = () => {
+                        if (!this.bgmPlaying || !this.ctx) return;
+                        const now = this.ctx.currentTime;
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(notes[step % notes.length], now);
+                        gain.gain.setValueAtTime(0.001, now);
+                        gain.gain.exponentialRampToValueAtTime(0.035, now + 0.05);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.6);
+                        step++;
+                    };
+                    playStep();
+                    this.bgmTimer = setInterval(playStep, 650);
+                } else {
+                    clearInterval(this.bgmTimer);
+                }
+                this.updateUI();
+            },
+
+            updateUI() {
+                const bgmIcon = document.getElementById('bgm-icon');
+                const bgmLabel = document.getElementById('bgm-label');
+                const narrIcon = document.getElementById('narr-icon');
+                const narrLabel = document.getElementById('narr-label');
+                if (bgmIcon) bgmIcon.textContent = this.bgmPlaying ? '🎶' : '🎵';
+                if (bgmLabel) bgmLabel.textContent = this.bgmPlaying ? 'Musik: ON' : 'Musik: OFF';
+                if (narrIcon) narrIcon.textContent = this.autoNarration ? '🗣️' : '🤐';
+                if (narrLabel) narrLabel.textContent = this.autoNarration ? 'Narasi: ON' : 'Narasi: OFF';
+            },
+
+            // Efek Suara Sintetis (Klik, Benar, Salah, Kemenangan)
+            playSFX(type) {
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+
+                if (type === 'click') {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(600, now);
+                    osc.frequency.exponentialRampToValueAtTime(850, now + 0.07);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'correct') {
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                        gain.gain.setValueAtTime(0.12, now + idx * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now + idx * 0.08);
+                        osc.stop(now + idx * 0.08 + 0.26);
+                    });
+                } else if (type === 'wrong') {
+                    [260, 210].forEach((freq, idx) => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+                        gain.gain.setValueAtTime(0.08, now + idx * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.22);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now + idx * 0.14);
+                        osc.stop(now + idx * 0.14 + 0.23);
+                    });
+                } else if (type === 'win') {
+                    const fanfare = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                    fanfare.forEach((freq, idx) => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+                        gain.gain.setValueAtTime(0.14, now + idx * 0.12);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now + idx * 0.12);
+                        osc.stop(now + idx * 0.12 + 0.36);
+                    });
+                }
+            }
+        };
+
+        /* =========================================================================
+           2. EFEK CONFETTI PERAYAAN
+           ========================================================================= */
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#3B82F6', '#FACC15', '#F97316', '#22C55E', '#EC4899', '#8B5CF6'];
+            const pieces = Array.from({ length: 90 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                w: Math.random() * 10 + 6,
+                h: Math.random() * 6 + 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vy: Math.random() * 4 + 2.5,
+                vx: (Math.random() - 0.5) * 3,
+                rot: Math.random() * 360,
+                vrot: (Math.random() - 0.5) * 10
+            }));
+
+            let frames = 0;
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rot += p.vrot;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rot * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+                frames++;
+                if (frames < 140) {
+                    requestAnimationFrame(draw);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            draw();
+        }
+
+        /* =========================================================================
+           3. STATE PROGRES SISWA (Disimpan di LocalStorage Browser)
+           ========================================================================= */
+        const STORAGE_KEY = 'petualangan_kata_sdn2kuripan_v1';
+        const defaultState = {
+            studentName: '',
+            studentClass: 'V (Lima)',
+            studentAbsen: '',
+            stars: 0,
+            completedMenus: [],
+            badges: [],
+            lkpd: {
+                sinonim: ['', '', '', '', ''],
+                antonim: ['', '', '', '', ''],
+                kalimatSinonim1: '',
+                kalimatSinonim2: '',
+                kalimatAntonim1: '',
+                kalimatAntonim2: '',
+                kesimpulan: ''
+            },
+            evalBestScore: null
+        };
+
+        let appState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(defaultState));
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {}
+            updateHeaderStats();
+        }
+
+        function addStars(amount, reason = '') {
+            appState.stars += amount;
+            saveState();
+            if (reason) showToast(`+${amount} Bintang ⭐ (${reason})`);
+        }
+
+        function markMenuCompleted(menuId, rewardStars = 5) {
+            if (!appState.completedMenus.includes(menuId)) {
+                appState.completedMenus.push(menuId);
+                addStars(rewardStars, 'Menyelesaikan Misi');
+            } else {
+                saveState();
+            }
+        }
+
+        function unlockBadge(badgeName) {
+            if (!appState.badges.includes(badgeName)) {
+                appState.badges.push(badgeName);
+                saveState();
+                AudioEngine.playSFX('win');
+                launchConfetti();
+                showModal('🏅', 'Lencana Baru Terbuka!', `Selamat! Kamu berhasil meraih lencana "${badgeName}"! Terus semangat belajar ya!`);
+            }
+        }
+
+        function updateHeaderStats() {
+            const starEl = document.getElementById('star-count');
+            const nameBadge = document.getElementById('header-student-badge');
+            const nameEl = document.getElementById('header-student-name');
+            if (starEl) starEl.textContent = appState.stars;
+            if (appState.studentName && nameBadge && nameEl) {
+                nameBadge.classList.remove('hidden');
+                nameEl.textContent = appState.studentName;
+            }
+        }
+
+        /* =========================================================================
+           4. DATA MATERI, SIMULASI, PRAKTIKUM, GAME, LKPD, & EVALUASI
+           ========================================================================= */
+        const MENU_ORDER = ['petunjuk', 'tujuan', 'materi', 'simulasi', 'praktikum', 'game', 'lkpd', 'evaluasi', 'profil'];
+
+        const MENU_ITEMS = [
+            { id: 'petunjuk', num: '1', title: 'Petunjuk Penggunaan', desc: 'Panduan tombol dan cara berpetualang', icon: '🧭', color: 'from-sky-400 to-blue-600' },
+            { id: 'tujuan', num: '2', title: 'Tujuan Pembelajaran', desc: 'Target capaian belajar Fase C', icon: '🎯', color: 'from-amber-400 to-orange-500' },
+            { id: 'materi', num: '3', title: 'Materi Pembelajaran', desc: 'Sinonim, antonim & latihan singkat', icon: '📖', color: 'from-emerald-400 to-teal-600' },
+            { id: 'simulasi', num: '4', title: 'Simulasi Interaktif', desc: 'Laboratorium eksperimen pergantian kata', icon: '🧪', color: 'from-violet-500 to-purple-700' },
+            { id: 'praktikum', num: '5', title: 'Praktikum Bahasa', desc: 'Misi Detektif Kata & investigasi makna', icon: '🕵️', color: 'from-pink-500 to-rose-600' },
+            { id: 'game', num: '6', title: 'Game Edukasi', desc: '4 permainan seru raih bintang', icon: '🎮', color: 'from-orange-400 to-red-500' },
+            { id: 'lkpd', num: '7', title: 'LKPD Digital', desc: 'Lembar kerja interaktif siap cetak', icon: '📝', color: 'from-cyan-500 to-sky-700' },
+            { id: 'evaluasi', num: '8', title: 'Evaluasi Akhir', desc: '15 soal uji pemahaman & sertifikat', icon: '🏆', color: 'from-yellow-400 to-amber-600' },
+            { id: 'profil', num: '9', title: 'Profil Pengembang', desc: 'Identitas guru & informasi MPI', icon: '👨‍🏫', color: 'from-indigo-500 to-blue-800' }
+        ];
+
+        const MATERI_DATA = {
+            sinonim: {
+                title: '1. Mengenal Sinonim (Persamaan Kata)',
+                narration: 'Sinonim adalah dua kata atau lebih yang memiliki bentuk berbeda, tetapi mempunyai makna yang sama atau hampir sama. Contohnya: pintar bersinonim dengan pandai, indah bersinonim dengan elok, dan senang bersinonim dengan gembira.',
+                definition: 'Sinonim adalah kata yang memiliki makna sama atau hampir sama dengan kata lainnya. Sinonim disebut juga persamaan kata atau padanan kata.',
+                pairs: [
+                    { w1: 'Pintar', w2: 'Pandai', emoji: '🧠', ex: 'Rina adalah siswi yang pintar (pandai).' },
+                    { w1: 'Indah', w2: 'Elok', emoji: '🌺', ex: 'Pemandangan pantai itu sangat indah (elok).' },
+                    { w1: 'Senang', w2: 'Gembira', emoji: '😄', ex: 'Adik merasa senang (gembira) mendapat hadiah.' },
+                    { w1: 'Cepat', w2: 'Lekas', emoji: '⚡', ex: 'Ayo berjalan cepat (lekas) agar tidak terlambat!' },
+                    { w1: 'Rajin', w2: 'Giat', emoji: '📚', ex: 'Budi selalu rajin (giat) membaca buku.' },
+                    { w1: 'Cantik', w2: 'Molek', emoji: '🦋', ex: 'Bunga mawar merah itu tampak cantik (molek).' }
+                ],
+                quiz: [
+                    { q: 'Apa yang dimaksud dengan sinonim?', opts: ['Kata yang berlawanan makna', 'Kata yang memiliki makna sama atau hampir sama', 'Kata yang ejaannya sama persis', 'Kata benda di sekitar kita'], ans: 1 },
+                    { q: 'Sinonim dari kata "Indah" adalah...', opts: ['Buruk', 'Elok', 'Kotor', 'Gelap'], ans: 1 },
+                    { q: 'Kata "Giat" memiliki makna yang sama dengan kata...', opts: ['Malas', 'Lambat', 'Rajin', 'Sedih'], ans: 2 },
+                    { q: 'Pasangan kata berikut yang merupakan sinonim adalah...', opts: ['Tinggi = Rendah', 'Cepat = Lekas', 'Panas = Dingin', 'Besar = Kecil'], ans: 1 }
+                ]
+            },
+            antonim: {
+                title: '2. Mengenal Antonim (Lawan Kata)',
+                narration: 'Antonim adalah kata-kata yang memiliki makna saling berlawanan atau bertentangan satu sama lain. Contohnya: besar berlawanan dengan kecil, tinggi berlawanan dengan rendah, dan terang berlawanan dengan gelap.',
+                definition: 'Antonim adalah kata yang memiliki makna berlawanan atau bertentangan dengan kata lainnya. Antonim sering disebut sebagai lawan kata.',
+                pairs: [
+                    { w1: 'Besar', w2: 'Kecil', emoji: '🐘🐜', ex: 'Gajah berbadan besar, sedangkan semut berbadan kecil.' },
+                    { w1: 'Tinggi', w2: 'Rendah', emoji: '🏔️🏡', ex: 'Pohon kelapa itu tinggi, sedangkan pagar rumah rendah.' },
+                    { w1: 'Panas', w2: 'Dingin', emoji: '☀️❄️', ex: 'Air teh ini masih panas, sedangkan es batu terasa dingin.' },
+                    { w1: 'Rajin', w2: 'Malas', emoji: '🐝🦥', ex: 'Anak yang rajin akan sukses, anak yang malas akan tertinggal.' },
+                    { w1: 'Terang', w2: 'Gelap', emoji: '🌞🌑', ex: 'Siang hari suasana terang, malam hari suasana menjadi gelap.' },
+                    { w1: 'Senang', w2: 'Sedih', emoji: '🥳😢', ex: 'Kita harus menghibur teman yang sedang sedih agar kembali senang.' }
+                ],
+                quiz: [
+                    { q: 'Kata yang memiliki makna berlawanan disebut...', opts: ['Sinonim', 'Antonim', 'Akronim', 'Pantun'], ans: 1 },
+                    { q: 'Antonim dari kata "Tinggi" adalah...', opts: ['Panjang', 'Luas', 'Rendah', 'Besar'], ans: 2 },
+                    { q: 'Lawan kata dari "Terang" adalah...', opts: ['Silau', 'Cerah', 'Gelap', 'Putih'], ans: 2 },
+                    { q: 'Pasangan kata berikut yang merupakan antonim adalah...', opts: ['Pintar >< Pandai', 'Panas >< Dingin', 'Senang >< Gembira', 'Cepat >< Lekas'], ans: 1 }
+                ]
+            },
+            kalimat: {
+                title: '3. Sinonim dan Antonim dalam Kalimat',
+                narration: 'Dalam menggunakan sinonim pada kalimat, kita harus memperhatikan konteks kalimat agar maknanya tetap tepat. Sementara itu, antonim sering digunakan untuk membandingkan dua keadaan yang berbeda.',
+                definition: 'Pemilihan sinonim harus disesuaikan dengan konteks kalimat. Tidak semua kata bersinonim cocok di setiap kalimat. Sedangkan antonim sangat berguna untuk menunjukkan perbandingan atau perbedaan.',
+                examples: [
+                    {
+                        type: 'Sinonim dalam Kalimat',
+                        badge: 'Makna Setara (=)',
+                        s1: 'Rina adalah anak yang pintar di kelasnya.',
+                        s2: 'Rina adalah anak yang pandai di kelasnya.',
+                        note: 'Kata "pintar" dan "pandai" dapat saling menggantikan karena konteksnya menjelaskan kecerdasan seseorang.'
+                    },
+                    {
+                        type: 'Antonim dalam Kalimat',
+                        badge: 'Makna Berlawanan (><)',
+                        s1: 'Rumah Andi berukuran besar.',
+                        s2: 'Rumah Budi berukuran kecil.',
+                        note: 'Kata "besar" dan "kecil" menunjukkan perbandingan ukuran yang saling berlawanan.'
+                    },
+                    {
+                        type: 'Pentingnya Konteks Kalimat!',
+                        badge: 'Tips Bahasa Indonesia',
+                        s1: 'Adik menonton televisi di ruang tamu. (Tepat)',
+                        s2: 'Pemandangan pegunungan itu sangat elok. (Tepat)',
+                        note: 'Kata "melihat" dan "menonton" bersinonim, tetapi untuk televisi lebih tepat menggunakan "menonton".'
+                    }
+                ],
+                quiz: [
+                    { q: '"Pemandangan alam di desa itu sangat indah." Kata bercetak tebal dapat diganti dengan...', opts: ['Elok', 'Buruk', 'Kusam', 'Sempit'], ans: 0 },
+                    { q: '"Siang hari udara terasa panas, tetapi malam hari terasa..." Kata yang tepat untuk melengkapi kalimat antonim tersebut adalah...', opts: ['Hangat', 'Geram', 'Dingin', 'Terik'], ans: 2 },
+                    { q: 'Manakah kalimat yang menggunakan pasangan antonim?', opts: ['Ani anak yang rajin dan giat.', 'Air sungai itu jernih dan bersih.', 'Kakek sudah tua, sedangkan adik masih muda.', 'Bunga melati itu harum dan wangi.'], ans: 2 }
+                ]
+            }
+        };
+
+        const PRAKTIKUM_PAIRS = [
+            { id: 1, w1: 'Cantik', w2: 'Indah', type: 'Sinonim' },
+            { id: 2, w1: 'Gelap', w2: 'Terang', type: 'Antonim' },
+            { id: 3, w1: 'Cepat', w2: 'Lekas', type: 'Sinonim' },
+            { id: 4, w1: 'Sedih', w2: 'Gembira', type: 'Antonim' },
+            { id: 5, w1: 'Pintar', w2: 'Pandai', type: 'Sinonim' },
+            { id: 6, w1: 'Besar', w2: 'Kecil', type: 'Antonim' },
+            { id: 7, w1: 'Rajin', w2: 'Giat', type: 'Sinonim' },
+            { id: 8, w1: 'Panas', w2: 'Dingin', type: 'Antonim' },
+            { id: 9, w1: 'Hemat', w2: 'Irit', type: 'Sinonim' },
+            { id: 10, w1: 'Tinggi', w2: 'Rendah', type: 'Antonim' }
+        ];
+
+        const GAME_BANK = [
+            { word: 'Pintar', targetType: 'Sinonim', answer: 'Pandai', options: ['Pandai', 'Malas', 'Lambat', 'Sedih'] },
+            { word: 'Tinggi', targetType: 'Antonim', answer: 'Rendah', options: ['Luas', 'Rendah', 'Besar', 'Panjang'] },
+            { word: 'Indah', targetType: 'Sinonim', answer: 'Elok', options: ['Kotor', 'Elok', 'Gelap', 'Sempit'] },
+            { word: 'Panas', targetType: 'Antonim', answer: 'Dingin', options: ['Hangat', 'Terik', 'Dingin', 'Kering'] },
+            { word: 'Senang', targetType: 'Sinonim', answer: 'Gembira', options: ['Murung', 'Gembira', 'Kecewa', 'Takut'] },
+            { word: 'Besar', targetType: 'Antonim', answer: 'Kecil', options: ['Megah', 'Lebar', 'Kecil', 'Tebal'] },
+            { word: 'Cepat', targetType: 'Sinonim', answer: 'Lekas', options: ['Lekas', 'Pelan', 'Lama', 'Diam'] },
+            { word: 'Rajin', targetType: 'Antonim', answer: 'Malas', options: ['Giat', 'Tekun', 'Malas', 'Cerdas'] },
+            { word: 'Hemat', targetType: 'Sinonim', answer: 'Irit', options: ['Boros', 'Irit', 'Mahal', 'Kaya'] },
+            { word: 'Terang', targetType: 'Antonim', answer: 'Gelap', options: ['Cerah', 'Silau', 'Gelap', 'Bening'] }
+        ];
+
+        const EVALUASI_QUESTIONS = [
+            // 1-5: Pemahaman Konsep
+            {
+                cat: 'Pemahaman Konsep',
+                q: 'Apa pengertian dari sinonim dalam Bahasa Indonesia?',
+                opts: [
+                    'Kata-kata yang memiliki makna saling berlawanan',
+                    'Kata-kata yang memiliki makna sama atau hampir sama',
+                    'Kata-kata yang memiliki bunyi akhir sama pada pantun',
+                    'Kata-kata yang berasal dari bahasa daerah'
+                ],
+                ans: 1,
+                exp: 'Sinonim adalah kata-kata yang bentuknya berbeda tetapi memiliki makna yang sama atau hampir sama.'
+            },
+            {
+                cat: 'Pemahaman Konsep',
+                q: 'Kata-kata yang memiliki makna saling bertentangan atau berlawanan disebut...',
+                opts: ['Sinonim', 'Antonim', 'Homonim', 'Singkatan'],
+                ans: 1,
+                exp: 'Antonim adalah kata yang memiliki makna berlawanan dengan kata lainnya (lawan kata).'
+            },
+            {
+                cat: 'Pemahaman Konsep',
+                q: 'Mengapa kita perlu memperhatikan konteks kalimat saat mengganti kata dengan sinonimnya?',
+                opts: [
+                    'Agar kalimat menjadi lebih panjang',
+                    'Karena tidak semua sinonim cocok digunakan dalam setiap situasi kalimat',
+                    'Agar tulisan terlihat lebih sulit dibaca',
+                    'Karena sinonim hanya boleh dipakai di awal kalimat'
+                ],
+                ans: 1,
+                exp: 'Setiap kata memiliki nuansa makna tersendiri sehingga pemilihan sinonim harus sesuai konteks kalimat.'
+            },
+            {
+                cat: 'Pemahaman Konsep',
+                q: 'Manakah pernyataan yang benar mengenai antonim?',
+                opts: [
+                    'Antonim digunakan untuk menyamakan dua benda',
+                    'Contoh antonim adalah rajin dan giat',
+                    'Antonim sering dipakai untuk membandingkan dua keadaan yang berbeda',
+                    'Antonim selalu berupa kata kerja'
+                ],
+                ans: 2,
+                exp: 'Antonim sangat sering digunakan untuk membandingkan dua sifat atau keadaan yang berlawanan.'
+            },
+            {
+                cat: 'Pemahaman Konsep',
+                q: 'Istilah lain yang sering digunakan untuk menyebut sinonim adalah...',
+                opts: ['Lawan kata', 'Padanan kata / persamaan kata', 'Kata majemuk', 'Kata dasar'],
+                ans: 1,
+                exp: 'Sinonim dikenal juga sebagai persamaan kata atau padanan kata.'
+            },
+            // 6-10: Menentukan Sinonim dan Antonim
+            {
+                cat: 'Menentukan Sinonim & Antonim',
+                q: 'Sinonim dari kata "Lekas" adalah...',
+                opts: ['Lambat', 'Cepat', 'Santai', 'Mundur'],
+                ans: 1,
+                exp: '"Lekas" memiliki arti yang sama dengan "cepat" atau "segera".'
+            },
+            {
+                cat: 'Menentukan Sinonim & Antonim',
+                q: 'Antonim dari kata "Gembira" adalah...',
+                opts: ['Ceria', 'Senang', 'Sedih', 'Bahagia'],
+                ans: 2,
+                exp: 'Lawan kata dari "gembira" adalah "sedih" atau "murung".'
+            },
+            {
+                cat: 'Menentukan Sinonim & Antonim',
+                q: 'Pasangan kata berikut yang merupakan sinonim adalah...',
+                opts: ['Tinggi = Rendah', 'Rajin = Giat', 'Terang = Gelap', 'Panas = Dingin'],
+                ans: 1,
+                exp: '"Rajin" dan "giat" sama-sama bermakna tekun dan bersungguh-sungguh.'
+            },
+            {
+                cat: 'Menentukan Sinonim & Antonim',
+                q: 'Pasangan kata berikut yang merupakan antonim adalah...',
+                opts: ['Indah >< Elok', 'Pintar >< Pandai', 'Jauh >< Dekat', 'Hemat >< Irit'],
+                ans: 2,
+                exp: '"Jauh" memiliki makna yang berlawanan dengan "dekat".'
+            },
+            {
+                cat: 'Menentukan Sinonim & Antonim',
+                q: 'Sinonim dari kata "Bohong" adalah...',
+                opts: ['Jujur', 'Dusta', 'Benar', 'Tulus'],
+                ans: 1,
+                exp: 'Kata "bohong" bersinonim dengan "dusta" (tidak sesuai dengan keadaan sebenarnya).'
+            },
+            // 11-15: Penerapan dalam Kalimat
+            {
+                cat: 'Penerapan dalam Kalimat',
+                q: '"Dina adalah anak yang hemat." Sinonim kata "hemat" pada kalimat tersebut adalah...',
+                opts: ['Boros', 'Irit', 'Dermawan', 'Kaya'],
+                ans: 1,
+                exp: 'Kata "hemat" dapat diganti dengan sinonimnya yaitu "irit" tanpa mengubah makna kalimat.'
+            },
+            {
+                cat: 'Penerapan dalam Kalimat',
+                q: '"Kamar adik tampak gelap karena lampu dimatikan." Antonim kata "gelap" adalah...',
+                opts: ['Suram', 'Redup', 'Terang', 'Hitam'],
+                ans: 2,
+                exp: 'Lawan kata dari "gelap" adalah "terang".'
+            },
+            {
+                cat: 'Penerapan dalam Kalimat',
+                q: '"Air sungai di desa itu sangat jernih." Kata yang bersinonim dengan "jernih" adalah...',
+                opts: ['Keruh', 'Bening', 'Kotor', 'Hitam'],
+                ans: 1,
+                exp: '"Jernih" bersinonim dengan "bening" atau "bersih".'
+            },
+            {
+                cat: 'Penerapan dalam Kalimat',
+                q: 'Lengkapilah kalimat berikut dengan antonim yang tepat: "Gedung sekolah itu bertingkat tinggi, sedangkan pos satpam di depannya..."',
+                opts: ['Megah', 'Rendah', 'Luas', 'Besar'],
+                ans: 1,
+                exp: 'Antonim dari "tinggi" adalah "rendah".'
+            },
+            {
+                cat: 'Penerapan dalam Kalimat',
+                q: '"Para siswa SDN 2 Kuripan sangat antusias mengikuti lomba." Kata "antusias" bersinonim dengan...',
+                opts: ['Malas', 'Bersemangat', 'Lesu', 'Takut'],
+                ans: 1,
+                exp: '"Antusias" memiliki makna yang sama dengan "bersemangat" atau "bergairah".'
+            }
+        ];
+
+        /* =========================================================================
+           5. NAVIGASI UTAMA & PEMBARUAN KAKA KATA
+           ========================================================================= */
+        let currentRoute = 'splash';
+
+        function setKakaMessage(text, autoSpeak = true) {
+            AudioEngine.currentKakaText = text;
+            const bubble = document.getElementById('kaka-speech-bubble');
+            const msgEl = document.getElementById('kaka-message-text');
+            if (msgEl) msgEl.textContent = text;
+            if (bubble) bubble.classList.remove('hidden');
+            if (autoSpeak) AudioEngine.speak(text, false);
+        }
+
+        function speakCurrentKakaMessage() {
+            AudioEngine.speak(AudioEngine.currentKakaText, true);
+        }
+
+        function toggleKakaBubble() {
+            AudioEngine.playSFX('click');
+            const bubble = document.getElementById('kaka-speech-bubble');
+            if (bubble) bubble.classList.toggle('hidden');
+        }
+
+        function navigateTo(route) {
+            AudioEngine.playSFX('click');
+            AudioEngine.stopSpeech();
+            currentRoute = route;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            const topNav = document.getElementById('top-navbar');
+            const bottomNav = document.getElementById('bottom-nav-bar');
+            const kakaWidget = document.getElementById('kaka-kata-widget');
+            const container = document.getElementById('app-container');
+
+            if (route === 'splash') {
+                topNav.classList.add('hidden');
+                bottomNav.classList.add('hidden');
+                kakaWidget.classList.add('hidden');
+                renderSplash(container);
+                return;
+            }
+
+            topNav.classList.remove('hidden');
+            kakaWidget.classList.remove('hidden');
+            updateHeaderStats();
+
+            // Atur tampilan tombol Kembali / Lanjut pada navigasi bawah
+            const idx = MENU_ORDER.indexOf(route);
+            if (idx !== -1) {
+                bottomNav.classList.remove('hidden');
+                const btnPrev = document.getElementById('btn-prev-menu');
+                const btnNext = document.getElementById('btn-next-menu');
+                btnPrev.disabled = (idx === 0);
+                btnNext.disabled = (idx === MENU_ORDER.length - 1);
+            } else {
+                bottomNav.classList.add('hidden');
+            }
+
+            switch (route) {
+                case 'menu':
+                    renderMainMenu(container);
+                    setKakaMessage(`Halo ${appState.studentName || 'Petualang Cilik'}! Pilih salah satu dari 9 menu petualangan di layar untuk mulai belajar!`);
+                    break;
+                case 'petunjuk':
+                    renderPetunjuk(container);
+                    setKakaMessage('Ini adalah panduan penggunaan aplikasi. Baca petunjuknya supaya petualanganmu lancar ya!');
+                    break;
+                case 'tujuan':
+                    renderTujuan(container);
+                    setKakaMessage('Setelah belajar hari ini, kamu akan menguasai 5 tujuan pembelajaran hebat tentang sinonim dan antonim!');
+                    break;
+                case 'materi':
+                    renderMateri(container, 'sinonim');
+                    break;
+                case 'simulasi':
+                    renderSimulasi(container);
+                    setKakaMessage('Selamat datang di Laboratorium Kata! Ayo bereksperimen mengganti kata dalam kalimat!');
+                    break;
+                case 'praktikum':
+                    renderPraktikum(container);
+                    setKakaMessage('Siapkan kaca pembesarmu, Detektif! Selesaikan misi praktikum untuk meraih Lencana Detektif Kata!');
+                    break;
+                case 'game':
+                    renderGameHub(container);
+                    setKakaMessage('Waktunya bermain sambil belajar! Pilih satu dari empat permainan seru untuk mengumpulkan bintang!');
+                    break;
+                case 'lkpd':
+                    renderLKPD(container);
+                    setKakaMessage('Isi LKPD digital dengan teliti ya! Kamu bisa memeriksa jawaban objektif dan mencetak hasilnya.');
+                    break;
+                case 'evaluasi':
+                    renderEvaluasiIntro(container);
+                    setKakaMessage('Ayo uji kemampuanmu pada Evaluasi Akhir! Jawab 15 soal pilihan ganda untuk meraih Sertifikat Digital!');
+                    break;
+                case 'profil':
+                    renderProfil(container);
+                    setKakaMessage('Ini adalah profil Bapak Sufendi, S.Pd.SD. dari SDN 2 Kuripan yang merancang media belajar ini.');
+                    break;
+            }
+        }
+
+        function navigateRelative(step) {
+            const idx = MENU_ORDER.indexOf(currentRoute);
+            if (idx !== -1 && idx + step >= 0 && idx + step < MENU_ORDER.length) {
+                navigateTo(MENU_ORDER[idx + step]);
+            }
+        }
+
+        /* =========================================================================
+           6. HALAMAN PEMBUKA (SPLASH SCREEN)
+           ========================================================================= */
+        function renderSplash(container) {
+            container.innerHTML = `
+                <div class="min-h-[82vh] flex flex-col items-center justify-center text-center animate-pop">
+                    <div class="card-3d max-w-4xl w-full p-6 sm:p-10 bg-gradient-to-b from-white via-sky-50 to-amber-50 border-4 border-sky-300 relative overflow-hidden">
+                        <!-- Dekorasi Sudut -->
+                        <div class="absolute -top-6 -left-6 w-24 h-24 bg-yellow-300/40 rounded-full blur-xl"></div>
+                        <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-sky-300/40 rounded-full blur-xl"></div>
+
+                        <!-- Badge Kurikulum -->
+                        <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-sky-600 text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow mb-4">
+                            <span>📘 Bahasa Indonesia</span>
+                            <span>•</span>
+                            <span>Kelas V SD (Fase C)</span>
+                            <span>•</span>
+                            <span>Kurikulum Merdeka</span>
+                        </div>
+
+                        <!-- Judul Utama -->
+                        <h1 class="font-nunito font-black text-3xl sm:text-5xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-blue-700 to-indigo-700 tracking-tight mb-2 drop-shadow-sm">
+                            PETUALANGAN KATA
+                        </h1>
+                        <h2 class="font-nunito font-extrabold text-lg sm:text-2xl text-orange-500 mb-2">
+                            Misi Menjelajahi Sinonim dan Antonim
+                        </h2>
+                        <p class="inline-block bg-amber-200/80 text-amber-900 font-nunito font-extrabold px-4 py-1 rounded-full text-xs sm:text-sm mb-6">
+                            ✨ "Belajar Kata, Temukan Makna, Raih Bintang!" ✨
+                        </p>
+
+                        <!-- Ilustrasi Kartun 3D Kaka Kata & Benda Edukatif -->
+                        <div class="flex flex-col md:flex-row items-center justify-center gap-6 my-4">
+                            <div class="w-44 h-44 sm:w-52 sm:h-52 animate-float flex-shrink-0 bg-gradient-to-tr from-sky-200 via-amber-100 to-orange-100 rounded-full p-3 border-4 border-white shadow-xl">
+                                <svg viewBox="0 0 160 160" class="w-full h-full">
+                                    <!-- Bintang & Buku Melayang -->
+                                    <text x="12" y="38" font-size="22">⭐</text>
+                                    <text x="126" y="42" font-size="22">📚</text>
+                                    <text x="16" y="135" font-size="20">✏️</text>
+                                    <text x="125" y="135" font-size="20">🏆</text>
+                                    <!-- Karakter Anak SD Ceria -->
+                                    <circle cx="80" cy="44" r="18" fill="#1E293B"/>
+                                    <circle cx="80" cy="82" r="36" fill="#FDE68A"/>
+                                    <circle cx="60" cy="90" r="6" fill="#FCA5A5" opacity="0.7"/>
+                                    <circle cx="100" cy="90" r="6" fill="#FCA5A5" opacity="0.7"/>
+                                    <circle cx="66" cy="77" r="5" fill="#0F172A"/>
+                                    <circle cx="94" cy="77" r="5" fill="#0F172A"/>
+                                    <circle cx="68" cy="75" r="1.8" fill="#FFFFFF"/>
+                                    <circle cx="96" cy="75" r="1.8" fill="#FFFFFF"/>
+                                    <path d="M66 93 Q80 108 94 93" stroke="#0F172A" stroke-width="4" fill="none" stroke-linecap="round"/>
+                                    <!-- Topi Sekolah Merah Putih -->
+                                    <path d="M42 58 Q80 30 118 58 Z" fill="#DC2626"/>
+                                    <rect x="36" y="55" width="88" height="8" rx="4" fill="#FACC15"/>
+                                    <!-- Seragam SD -->
+                                    <path d="M40 148 C40 118, 120 118, 120 148 Z" fill="#FFFFFF"/>
+                                    <polygon points="80,118 72,136 80,145 88,136" fill="#DC2626"/>
+                                </svg>
+                            </div>
+
+                            <!-- Input Nama Siswa & Tombol Mulai -->
+                            <div class="max-w-md w-full bg-white/90 p-5 rounded-2xl border-2 border-sky-200 shadow-sm text-left">
+                                <label class="block font-nunito font-extrabold text-sm text-slate-700 mb-1.5">
+                                    🎒 Siapa nama petualang hebat hari ini?
+                                </label>
+                                <input id="splash-name-input" type="text" value="${appState.studentName}" placeholder="Ketik namamu di sini (opsional)..." class="w-full px-4 py-2.5 rounded-xl border-2 border-sky-300 focus:border-orange-400 focus:outline-none text-sm font-semibold text-slate-800 mb-4">
+
+                                <button onclick="startAdventure()" class="btn-3d w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-400 hover:from-orange-600 hover:to-amber-500 text-slate-950 font-nunito font-black text-lg sm:text-xl tracking-wide flex items-center justify-center gap-3">
+                                    <span>MULAI PETUALANGAN</span>
+                                    <span class="text-2xl">🚀</span>
+                                </button>
+
+                                <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+                                    <button onclick="AudioEngine.toggleBGM()" class="underline hover:text-sky-600 font-semibold">
+                                        🎵 Atur Musik Latar
+                                    </button>
+                                    <button onclick="AudioEngine.speak('Selamat datang di Petualangan Kata! Misi Menjelajahi Sinonim dan Antonim untuk kelas lima SD.', true)" class="underline hover:text-sky-600 font-semibold">
+                                        🔊 Tes Suara Narasi
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Identitas Pengembang -->
+                        <div class="mt-6 pt-4 border-t-2 border-sky-100 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 text-xs sm:text-sm font-bold text-slate-600">
+                            <span>👨‍🏫 Pengembang: <strong class="text-sky-700">Sufendi, S.Pd.SD.</strong></span>
+                            <span class="hidden sm:inline">•</span>
+                            <span>🏫 Sekolah: <strong class="text-orange-600">SDN 2 Kuripan</strong></span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function startAdventure() {
+            const input = document.getElementById('splash-name-input');
+            if (input && input.value.trim()) {
+                appState.studentName = input.value.trim();
+                saveState();
+            }
+            AudioEngine.init();
+            AudioEngine.playSFX('win');
+            if (!AudioEngine.bgmPlaying) {
+                AudioEngine.toggleBGM(); // Nyalakan musik latar lembut saat mulai
+            }
+            navigateTo('menu');
+        }
+
+        /* =========================================================================
+           7. MENU UTAMA (9 KARTU INTERAKTIF)
+           ========================================================================= */
+        function renderMainMenu(container) {
+            const completedCount = appState.completedMenus.length;
+            const progressPercent = Math.round((completedCount / MENU_ITEMS.length) * 100);
+
+            container.innerHTML = `
+                <div class="animate-pop">
+                    <!-- Banner Selamat Datang -->
+                    <div class="card-3d p-5 sm:p-6 mb-6 bg-gradient-to-r from-sky-600 to-blue-700 text-white border-sky-800 flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div>
+                            <span class="inline-block bg-amber-400 text-slate-900 font-nunito font-black text-xs px-3 py-1 rounded-full mb-2">
+                                PETA PETUALANGAN BELAJAR
+                            </span>
+                            <h1 class="font-nunito font-black text-2xl sm:text-3xl">
+                                Halo, ${appState.studentName || 'Sahabat Petualang'}! 👋
+                            </h1>
+                            <p class="text-sky-100 text-xs sm:text-sm mt-1">
+                                Jelajahi ke-9 pos belajar berikut untuk menjadi Juara Sinonim dan Antonim!
+                            </p>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="w-full md:w-64 bg-blue-900/50 p-3.5 rounded-2xl border border-sky-400/40">
+                            <div class="flex justify-between text-xs font-bold mb-1.5">
+                                <span>Progres Misi</span>
+                                <span>${completedCount}/9 Selesai (${progressPercent}%)</span>
+                            </div>
+                            <div class="w-full h-3 bg-blue-950 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-yellow-300 to-orange-400 transition-all duration-500" style="width: ${progressPercent}%"></div>
+                            </div>
+                            <div class="mt-2 flex flex-wrap gap-1">
+                                ${appState.badges.length > 0
+                                    ? appState.badges.map(b => `<span class="text-[10px] bg-amber-400 text-slate-900 font-extrabold px-2 py-0.5 rounded-full">🏅 ${b}</span>`).join('')
+                                    : '<span class="text-[11px] text-sky-200">Belum ada lencana. Ayo kumpulkan!</span>'}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grid 9 Kartu Menu -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                        ${MENU_ITEMS.map(item => {
+                            const isDone = appState.completedMenus.includes(item.id);
+                            return `
+                                <button onclick="navigateTo('${item.id}')" class="card-3d card-3d-hover p-5 text-left flex items-start gap-4 relative group focus:outline-none">
+                                    ${isDone ? `<span class="absolute top-3 right-3 bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-extrabold px-2.5 py-0.5 rounded-full">✅ Selesai</span>` : ''}
+                                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center text-3xl sm:text-4xl text-white shadow-md flex-shrink-0 group-hover:scale-110 transition">
+                                        ${item.icon}
+                                    </div>
+                                    <div class="pt-0.5">
+                                        <span class="text-xs font-black uppercase tracking-wider text-sky-600">Menu ${item.num}</span>
+                                        <h3 class="font-nunito font-black text-lg sm:text-xl text-slate-800 group-hover:text-sky-700 transition leading-snug">
+                                            ${item.title}
+                                        </h3>
+                                        <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
+                                            ${item.desc}
+                                        </p>
+                                    </div>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =========================================================================
+           8. MENU 1: PETUNJUK PENGGUNAAN
+           ========================================================================= */
+        function renderPetunjuk(container) {
+            markMenuCompleted('petunjuk', 5);
+            const guides = [
+                { icon: '🚀', title: '1. Memulai Pembelajaran', text: 'Klik kartu menu secara berurutan dari Menu 1 sampai Menu 9, atau gunakan tombol Lanjut di bagian bawah layar.' },
+                { icon: '🧭', title: '2. Fungsi Tombol Navigasi', text: 'Gunakan tombol Beranda (🏠) untuk kembali ke peta 9 menu utama, Kembali (⬅️) ke halaman sebelumnya, dan Lanjut (➡️) ke tahap berikutnya.' },
+                { icon: '🔊', title: '3. Mengatur Suara & Narasi', text: 'Klik tombol "Dengarkan" pada setiap materi atau pada Kaka Kata untuk mendengar penjelasan suara Bahasa Indonesia. Gunakan tombol Musik (🎵) di atas untuk menyalakan/mematikan musik latar.' },
+                { icon: '🧪', title: '4. Simulasi & Praktikum', text: 'Di Laboratorium Kata dan Misi Detektif Kata, klik pilihan kata untuk mengamati perubahan makna kalimat secara langsung.' },
+                { icon: '🎮', title: '5. Game, LKPD & Evaluasi', text: 'Mainkan 4 game edukasi, isi LKPD digital yang bisa dicetak, lalu kerjakan 15 soal Evaluasi Akhir untuk mendapatkan nilai otomatis dan Sertifikat Digital!' },
+                { icon: '⭐', title: '6. Meraih Bintang & Lencana', text: 'Setiap misi, latihan, dan permainan yang kamu selesaikan akan memberimu tambahan Bintang ⭐ dan Lencana Kehormatan 🏅!' }
+            ];
+
+            container.innerHTML = `
+                <div class="animate-pop">
+                    <div class="card-3d p-6 sm:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-sky-100">
+                            <div>
+                                <span class="bg-sky-100 text-sky-700 font-extrabold text-xs px-3 py-1 rounded-full">MENU 1 • PANDUAN</span>
+                                <h2 class="font-nunito font-black text-2xl sm:text-3xl text-slate-800 mt-1">🧭 Petunjuk Penggunaan MPI</h2>
+                            </div>
+                            <button onclick="AudioEngine.speak('Panduan Petualangan Kata. Pertama, klik menu secara berurutan. Kedua, gunakan tombol Beranda, Kembali, dan Lanjut untuk berpindah halaman. Ketiga, klik tombol dengarkan untuk suara penjelasan.', true)" class="btn-3d px-4 py-2.5 rounded-xl bg-sky-500 text-white font-nunito font-extrabold text-sm flex items-center gap-2">
+                                🔊 Dengarkan Panduan
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${guides.map(g => `
+                                <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/70 border-2 border-sky-200 flex items-start gap-4">
+                                    <div class="w-12 h-12 rounded-2xl bg-white shadow flex items-center justify-center text-2xl flex-shrink-0">
+                                        ${g.icon}
+                                    </div>
+                                    <div>
+                                        <h3 class="font-nunito font-black text-base sm:text-lg text-sky-900">${g.title}</h3>
+                                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${g.text}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =========================================================================
+           9. MENU 2: TUJUAN PEMBELAJARAN
+           ========================================================================= */
+        function renderTujuan(container) {
+            markMenuCompleted('tujuan', 5);
+            const objectives = [
+                'Menjelaskan pengertian sinonim dan antonim dengan bahasa sendiri secara tepat.',
+                'Mengidentifikasi pasangan kata yang memiliki makna sama atau hampir sama (sinonim).',
+                'Mengidentifikasi pasangan kata yang memiliki makna berlawanan (antonim).',
+                'Menentukan sinonim dan antonim yang tepat berdasarkan konteks kalimat.',
+                'Menggunakan sinonim dan antonim dalam membuat kalimat sederhana sehari-hari.'
+            ];
+
+            container.innerHTML = `
+                <div class="animate-pop">
+                    <div class="card-3d p-6 sm:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-amber-100">
+                            <div>
+                                <span class="bg-amber-100 text-amber-800 font-extrabold text-xs px-3 py-1 rounded-full">MENU 2 • KURIKULUM MERDEKA FASE C</span>
+                                <h2 class="font-nunito font-black text-2xl sm:text-3xl text-slate-800 mt-1">🎯 Tujuan Pembelajaran</h2>
+                            </div>
+                            <button onclick="AudioEngine.speak('Tujuan Pembelajaran. Setelah mengikuti pembelajaran, siswa diharapkan mampu: 1. Menjelaskan pengertian sinonim dan antonim. 2. Mengidentifikasi pasangan sinonim. 3. Mengidentifikasi pasangan antonim. 4. Menentukan sinonim dan antonim dalam kalimat. 5. Membuat kalimat sederhana menggunakan sinonim dan antonim.', true)" class="btn-3d px-4 py-2.5 rounded-xl bg-amber-400 text-slate-900 font-nunito font-extrabold text-sm flex items-center gap-2">
+                                🔊 Dengarkan Tujuan
+                            </button>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-sky-50 to-indigo-50 border-2 border-sky-200 rounded-2xl p-4 sm:p-5 mb-6">
+                            <h3 class="font-nunito font-black text-base sm:text-lg text-sky-800 mb-1">📘 Capaian Pembelajaran (Fase C - Kelas V SD)</h3>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                Peserta didik mampu memahami informasi dan kosakata baru yang memiliki makna denotatif, literal, konotatif, dan kiasan (termasuk hubungan makna kata seperti <strong>sinonim</strong> dan <strong>antonim</strong>) untuk mengidentifikasi objek, fenomena, dan karakter dalam teks maupun komunikasi sehari-hari.
+                            </p>
+                        </div>
+
+                        <h3 class="font-nunito font-black text-lg text-slate-800 mb-3">Setelah mengikuti petualangan belajar ini, kamu diharapkan mampu:</h3>
+                        <div class="space-y-3">
+                            ${objectives.map((obj, i) => `
+                                <div class="flex items-center gap-4 p-4 rounded-2xl bg-white border-2 border-emerald-200 shadow-sm">
+                                    <div class="w-10 h-10 rounded-full bg-emerald-500 text-white font-nunito font-black text-lg flex items-center justify-center flex-shrink-0 shadow">
+                                        ${i + 1}
+                                    </div>
+                                    <p class="font-medium text-sm sm:text-base text-slate-700">${obj}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =========================================================================
+           10. MENU 3: MATERI PEMBELAJARAN + LATIHAN SINGKAT ("AYO BERLATIH!")
+           ========================================================================= */
+        let activeMateriTab = 'sinonim';
+        let materiQuizState = {};
+
+        function renderMateri(container, tab = 'sinonim') {
+            activeMateriTab = tab;
+            const data = MATERI_DATA[tab];
+            setKakaMessage(data.narration, true);
+
+            let contentHTML = '';
+            if (tab === 'sinonim' || tab === 'antonim') {
+                const isSin = tab === 'sinonim';
+                const symbol = isSin ? '=' : '><';
+                const badgeColor = isSin ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-rose-100 text-rose-800 border-rose-300';
+
+                contentHTML = `
+                    <div class="p-5 rounded-2xl ${isSin ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} border-2 mb-6">
+                        <h3 class="font-nunito font-black text-xl ${isSin ? 'text-emerald-800' : 'text-rose-800'} mb-2">${data.title}</h3>
+                        <p class="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">${data.definition}</p>
+                    </div>
+
+                    <h4 class="font-nunito font-black text-lg text-slate-800 mb-3">✨ Contoh Pasangan Kata (Klik kartu untuk mendengar contohnya!):</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                        ${data.pairs.map(p => `
+                            <button onclick="AudioEngine.speak('${p.w1} ${isSin ? 'bersinonim dengan' : 'berlawanan dengan'} ${p.w2}. Contoh kalimat: ${p.ex}', true)" class="p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-sky-400 shadow-sm hover:shadow-md transition text-left group">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-3xl">${p.emoji}</span>
+                                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${badgeColor}">${isSin ? 'Sinonim (=)' : 'Antonim (><)'}</span>
+                                </div>
+                                <div class="flex items-center justify-center gap-2 my-2 py-2 px-3 rounded-xl bg-slate-50 font-nunito font-black text-lg">
+                                    <span class="text-sky-700">${p.w1}</span>
+                                    <span class="text-orange-500">${symbol}</span>
+                                    <span class="${isSin ? 'text-emerald-600' : 'text-rose-600'}">${p.w2}</span>
+                                </div>
+                                <p class="text-xs text-slate-600 italic mt-2">"${p.ex}"</p>
+                                <span class="inline-block mt-2 text-[11px] font-bold text-sky-600 group-hover:underline">🔊 Klik untuk dengar</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                contentHTML = `
+                    <div class="p-5 rounded-2xl bg-amber-50 border-2 border-amber-200 mb-6">
+                        <h3 class="font-nunito font-black text-xl text-amber-900 mb-2">${data.title}</h3>
+                        <p class="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">${data.definition}</p>
+                    </div>
+
+                    <div class="space-y-4 mb-8">
+                        ${data.examples.map(ex => `
+                            <div class="p-5 rounded-2xl bg-white border-2 border-sky-200 shadow-sm">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-nunito font-black text-lg text-sky-800">${ex.type}</h4>
+                                    <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-sky-100 text-sky-700">${ex.badge}</span>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-3">
+                                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-semibold text-slate-800">1️⃣ ${ex.s1}</div>
+                                    <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-sm font-semibold text-slate-800">2️⃣ ${ex.s2}</div>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 p-3 rounded-xl">💡 <strong>Catatan:</strong> ${ex.note}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <div class="animate-pop">
+                    <div class="card-3d p-5 sm:p-8">
+                        <!-- Header & Kontrol Audio Materi -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b-2 border-slate-100">
+                            <div>
+                                <span class="bg-emerald-100 text-emerald-800 font-extrabold text-xs px-3 py-1 rounded-full">MENU 3 • MATERI INTERAKTIF</span>
+                                <h2 class="font-nunito font-black text-2xl sm:text-3xl text-slate-800 mt-1">📖 Materi Sinonim & Antonim</h2>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="AudioEngine.speak(MATERI_DATA['${tab}'].narration, true)" class="btn-3d px-4 py-2 rounded-xl bg-sky-500 text-white font-nunito font-extrabold text-xs sm:text-sm">
+                                    🔊 Dengarkan Materi
+                                </button>
+                                <button onclick="AudioEngine.speak(MATERI_DATA['${tab}'].narration, true)" class="btn-3d px-3 py-2 rounded-xl bg-amber-400 text-slate-900 font-nunito font-extrabold text-xs sm:text-sm">
+                                    🔄 Ulangi Suara
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tab Submateri -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6">
+                            <button onclick="renderMateri(document.getElementById('app-container'), 'sinonim')" class="py-3 px-4 rounded-2xl font-nunito font-black text-sm transition border-2 ${tab === 'sinonim' ? 'bg-emerald-500 text-white border-emerald-600 shadow-md' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50'}">
+                                1️⃣ Mengenal Sinonim
+                            </button>
+                            <button onclick="renderMateri(document.getElementById('app-container'), 'antonim')" class="py-3 px-4 rounded-2xl font-nunito font-black text-sm transition border-2 ${tab === 'antonim' ? 'bg-rose-500 text-white border-rose-600 shadow-md' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-rose-50'}">
+                                2️⃣ Mengenal Antonim
+                            </button>
+                            <button onclick="renderMateri(document.getElementById('app-container'), 'kalimat')" class="py-3 px-4 rounded-2xl font-nunito font-black text-sm transition border-2 ${tab === 'kalimat' ? 'bg-sky-600 text-white border-sky-700 shadow-md' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-sky-50'}">
+                                3️⃣ Dalam Kalimat
+                            </button>
+                        </div>
+
+                        <!-- Isi Submateri -->
+                        ${contentHTML}
+
+                        <!-- Fitur AYO BERLATIH! setelah setiap submateri -->
+                        <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-4 border-amber-300 rounded-3xl p-5 sm:p-6">
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="text-2xl">✍️</span>
+                                <h3 class="font-nunito font-black text-xl text-orange-700">Ayo Berlatih! (Latihan Singkat Submateri)</h3>
+                            </div>
+                            <div class="space-y-4">
+                                ${data.quiz.map((qObj, qIdx) => {
+                                    const stateKey = `${tab}_${qIdx}`;
+                                    const picked = materiQuizState[stateKey];
+                                    return `
+                                        <div class="bg-white p-4 rounded-2xl border-2 border-amber-200">
+                                            <p class="font-bold text-sm sm:text-base text-slate-800 mb-3">${qIdx + 1}. ${qObj.q}</p>
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                                ${qObj.opts.map((opt, oIdx) => {
+                                                    let btnClass = 'bg-slate-50 hover:bg-sky-50 border-slate-200 text-slate-700';
+                                                    if (picked !== undefined) {
+                                                        if (oIdx === qObj.ans) btnClass = 'bg-emerald-500 border-emerald-600 text-white font-bold';
+                                                        else if (oIdx === picked) btnClass = 'bg-rose-500 border-rose-600 text-white';
+                                                    }
+                                                    return `
+                                                        <button onclick="answerMateriQuiz('${tab}', ${qIdx}, ${oIdx})" class="p-3 rounded-xl border-2 text-left text-xs sm:text-sm font-medium transition ${btnClass}">
+                                                            ${String.fromCharCode(65 + oIdx)}. ${opt}
+                                                        </button>
+                                                    `;
+                                                }).join('')}
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function answerMateriQuiz(tab, qIdx, oIdx) {
+            const stateKey = `${tab}_${qIdx}`;
+            const qObj = MATERI_DATA[tab].quiz[qIdx];
+            if (materiQuizState[stateKey] === qObj.ans) return;
+
+            materiQuizState[stateKey] = oIdx;
+            if (oIdx === qObj.ans) {
+                AudioEngine.playSFX('correct');
+                addStars(2, 'Jawaban Latihan Benar');
+                if (tab === 'kalimat') markMenuCompleted('materi', 5);
+            } else {
+                AudioEngine.playSFX('wrong');
+            }
+            renderMateri(document.getElementById('app-container'), tab);
+        }
+
+        /* =========================================================================
+           11. MENU 4: SIMULASI INTERAKTIF ("LABORATORIUM KATA")
+           ========================================================================= */
+        let simState = {
+            sim1Done: false,
+            sim1Choice: null,
+            sim2Done: false,
+            sim2Choice: null,
+            sim3Idx: 0,
+            sim3Mode: 'awal' // 'awal', 'sinonim', 'antonim'
+        };
+
+        const SIM3_DATA = [
+            {
+                baseSentence: 'Bunga anggrek di halaman sekolah terlihat sangat',
+                baseWord: 'INDAH',
+                sinonimWord: 'ELOK',
+                antonimWord: 'BURUK',
+                sceneEmoji: '🌺✨',
+                expSin: '"Indah" dan "Elok" adalah SINONIM. Makna kalimat tetap memuji kecantikan bunga.',
+                expAnt: '"Indah" dan "Buruk" adalah ANTONIM. Makna kalimat berubah menjadi berlawanan!'
+            },
+            {
+                baseSentence: 'Siswa kelas V berlari menuju lapangan dengan sangat',
+                baseWord: 'CEPAT',
+                sinonimWord: 'LEKAS',
+                antonimWord: 'LAMBAT',
+                sceneEmoji: '🏃💨',
+                expSin: '"Cepat" dan "Lekas" adalah SINONIM. Keduanya bermakna bergerak dalam waktu singkat.',
+                expAnt: '"Cepat" dan "Lambat" adalah ANTONIM. Kecepatan lari berubah menjadi berlawanan!'
+            },
+            {
+                baseSentence: 'Udara pagi di pegunungan Kuripan terasa sangat',
+                baseWord: 'DINGIN',
+                sinonimWord: 'SEJUK',
+                antonimWord: 'PANAS',
+                sceneEmoji: '🏔️❄️',
+                expSin: '"Dingin" dan "Sejuk" adalah SINONIM. Suasana udara tetap terasa menyegarkan.',
+                expAnt: '"Dingin" dan "Panas" adalah ANTONIM. Suhu udara berubah drastis menjadi berlawanan!'
+            }
+        ];
+
+        function renderSimulasi(container) {
+            const s3 = SIM3_DATA[simState.sim3Idx];
+            let activeWordS3 = s3.baseWord;
+            let badgeS3 = 'Kata Asli';
+            let colorS3 = 'text-sky-700 bg-sky-100 border-sky-300';
+            let expS3 = 'Klik tombol Sinonim atau Antonim di bawah untuk melihat perubahan kalimat secara langsung!';
+
+            if (simState.sim3Mode === 'sinonim') {
+                activeWordS3 = s3.sinonimWord;
+                badgeS3 = 'Mode Sinonim (=)';
+                colorS3 = 'text-emerald-700 bg-emerald-100 border-emerald-400';
+                expS3 = s3.expSin;
+            } else if (simState.sim3Mode === 'antonim') {
+                activeWordS3 = s3.antonimWord;
+                badgeS3 = 'Mode Antonim (><)';
+                colorS3 = 'text-rose-700 bg-rose-100 border-rose-400';
+                expS3 = s3.expAnt;
+            }
+
+            container.innerHTML = `
+                <div class="animate-pop space-y-6">
+                    <!-- Header Lab -->
+                    <div class="card-3d p-6 bg-gradient-to-r from-violet-600 to-purple-700 text-white border-purple-900">
+                        <span class="bg-amber-400 text-slate-900 font-nunito font-black text-xs px-3 py-1 rounded-full">MENU 4 • EKSPERIMEN BAHASA</span>
+                        <h2 class="font-nunito font-black text-2xl sm:text-3xl mt-2">🧪 Laboratorium Pergantian Kata</h2>
+                        <p class="text-purple-100 text-xs sm:text-sm mt-1">Jadilah ilmuwan kata! Uji coba bagaimana sinonim dan antonim bekerja di dalam kalimat.</p>
+                    </div>
+
+                    <!-- SIMULASI 1: GANTI KATA (SINONIM) -->
+                    <div class="card-3d p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-nunito font-black text-xl text-violet-800">🔬 Simulasi 1: Ganti Kata (Mencari Sinonim)</h3>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-violet-100 text-violet-700">Eksperimen Sinonim</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">Pilih tabung kata pengganti yang memiliki makna sama dengan kata bercetak tebal:</p>
+
+                        <div class="p-5 rounded-2xl bg-slate-900 text-white text-center font-nunito font-extrabold text-xl sm:text-2xl mb-4 shadow-inner">
+                            "Adi adalah anak yang <span class="px-3 py-1 rounded-xl ${simState.sim1Done ? 'bg-emerald-500 text-white' : 'bg-amber-400 text-slate-900'} underline">${simState.sim1Done ? 'pandai' : 'pintar'}</span>."
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            ${['Pandai', 'Malas', 'Sedih'].map((opt, i) => `
+                                <button onclick="runSim1('${opt}')" class="btn-3d py-3 px-4 rounded-2xl font-nunito font-black text-base border-2 ${simState.sim1Choice === opt ? (opt === 'Pandai' ? 'bg-emerald-500 text-white border-emerald-700' : 'bg-rose-500 text-white border-rose-700') : 'bg-white text-slate-800 border-violet-200 hover:bg-violet-50'}">
+                                    🧪 ${String.fromCharCode(65 + i)}. ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        ${simState.sim1Choice ? `
+                            <div class="mt-4 p-4 rounded-2xl ${simState.sim1Done ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'} border-2 text-sm font-medium animate-pop">
+                                ${simState.sim1Done
+                                    ? '✅ <strong>Reaksi Berhasil!</strong> Kalimat berubah menjadi <em>"Adi adalah anak yang pandai."</em> Kata <strong>pintar</strong> dan <strong>pandai</strong> merupakan <strong>sinonim</strong> karena memiliki makna yang sama.'
+                                    : '❌ <strong>Ups, kurang tepat!</strong> Kata tersebut tidak memiliki makna yang sama dengan "pintar". Coba klik <strong>Pandai</strong>!'}
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- SIMULASI 2: TEMUKAN LAWAN KATA (ANTONIM) -->
+                    <div class="card-3d p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-nunito font-black text-xl text-orange-700">🧲 Simulasi 2: Temukan Lawan Kata (Antonim)</h3>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-orange-100 text-orange-700">Eksperimen Antonim</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">Temukan kutub kata yang berlawanan makna dengan kata target berikut:</p>
+
+                        <div class="flex items-center justify-center gap-4 p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 mb-4">
+                            <span class="px-5 py-2.5 rounded-2xl bg-sky-600 text-white font-nunito font-black text-2xl shadow">TINGGI</span>
+                            <span class="font-nunito font-black text-2xl text-orange-500">><</span>
+                            <span class="px-5 py-2.5 rounded-2xl ${simState.sim2Done ? 'bg-rose-600 text-white' : 'bg-white text-slate-400 border-2 border-dashed border-slate-300'} font-nunito font-black text-2xl">
+                                ${simState.sim2Done ? 'RENDAH' : '???'}
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            ${['Rendah', 'Besar', 'Luas'].map((opt, i) => `
+                                <button onclick="runSim2('${opt}')" class="btn-3d py-3 px-4 rounded-2xl font-nunito font-black text-base border-2 ${simState.sim2Choice === opt ? (opt === 'Rendah' ? 'bg-emerald-500 text-white border-emerald-700' : 'bg-rose-500 text-white border-rose-700') : 'bg-white text-slate-800 border-orange-200 hover:bg-orange-50'}">
+                                    🧲 ${String.fromCharCode(65 + i)}. ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        ${simState.sim2Choice ? `
+                            <div class="mt-4 p-4 rounded-2xl ${simState.sim2Done ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'} border-2 text-sm font-medium animate-pop">
+                                ${simState.sim2Done
+                                    ? '✅ <strong>Tepat Sekali!</strong> Kaka Kata menjelaskan bahwa <strong>tinggi</strong> dan <strong>rendah</strong> merupakan <strong>antonim</strong> karena artinya saling berlawanan.'
+                                    : '❌ <strong>Belum tepat!</strong> Kata "Besar" dan "Luas" bukan lawan kata dari "Tinggi". Coba pilih <strong>Rendah</strong>!'}
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- SIMULASI 3: BANGUN KALIMAT INTERAKTIF -->
+                    <div class="card-3d p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="font-nunito font-black text-xl text-sky-800">🏗️ Simulasi 3: Mesin Bangun Kalimat</h3>
+                            <div class="flex gap-1.5">
+                                ${SIM3_DATA.map((_, idx) => `
+                                    <button onclick="setSim3Idx(${idx})" class="px-3 py-1 rounded-lg text-xs font-extrabold border ${simState.sim3Idx === idx ? 'bg-sky-600 text-white border-sky-700' : 'bg-slate-100 text-slate-600 border-slate-200'}">
+                                        Kalimat ${idx + 1}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-gradient-to-r from-sky-50 to-indigo-50 border-2 border-sky-200 text-center my-4">
+                            <div class="text-4xl mb-2">${s3.sceneEmoji}</div>
+                            <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full border mb-3 ${colorS3}">${badgeS3}</span>
+                            <p class="font-nunito font-extrabold text-lg sm:text-2xl text-slate-800">
+                                "${s3.baseSentence} <span class="px-3 py-1 rounded-xl border-2 ${colorS3} inline-block transition-all">${activeWordS3.toLowerCase()}</span>."
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                            <button onclick="setSim3Mode('awal')" class="btn-3d py-3 px-4 rounded-xl font-nunito font-extrabold text-sm bg-sky-500 text-white">
+                                🔄 Kata Asli (${s3.baseWord})
+                            </button>
+                            <button onclick="setSim3Mode('sinonim')" class="btn-3d py-3 px-4 rounded-xl font-nunito font-extrabold text-sm bg-emerald-500 text-white">
+                                = Ubah ke Sinonim (${s3.sinonimWord})
+                            </button>
+                            <button onclick="setSim3Mode('antonim')" class="btn-3d py-3 px-4 rounded-xl font-nunito font-extrabold text-sm bg-rose-500 text-white">
+                                >< Ubah ke Antonim (${s3.antonimWord})
+                            </button>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-900 font-medium">
+                            💡 <strong>Analisis Laboratorium:</strong> ${expS3}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function runSim1(opt) {
+            simState.sim1Choice = opt;
+            if (opt === 'Pandai') {
+                simState.sim1Done = true;
+                AudioEngine.playSFX('correct');
+                setKakaMessage('Hebat! Pintar dan pandai merupakan sinonim karena maknanya sama!', true);
+                checkSimCompletion();
+            } else {
+                simState.sim1Done = false;
+                AudioEngine.playSFX('wrong');
+            }
+            renderSimulasi(document.getElementById('app-container'));
+        }
+
+        function runSim2(opt) {
+            simState.sim2Choice = opt;
+            if (opt === 'Rendah') {
+                simState.sim2Done = true;
+                AudioEngine.playSFX('correct');
+                setKakaMessage('Benar sekali! Tinggi dan rendah merupakan antonim karena maknanya berlawanan!', true);
+                checkSimCompletion();
+            } else {
+                simState.sim2Done = false;
+                AudioEngine.playSFX('wrong');
+            }
+            renderSimulasi(document.getElementById('app-container'));
+        }
+
+        function setSim3Idx(idx) {
+            AudioEngine.playSFX('click');
+            simState.sim3Idx = idx;
+            simState.sim3Mode = 'awal';
+            renderSimulasi(document.getElementById('app-container'));
+        }
+
+        function setSim3Mode(mode) {
+            AudioEngine.playSFX('correct');
+            simState.sim3Mode = mode;
+            checkSimCompletion();
+            renderSimulasi(document.getElementById('app-container'));
+        }
+
+        function checkSimCompletion() {
+            if (simState.sim1Done && simState.sim2Done) {
+                markMenuCompleted('simulasi', 10);
+            }
+        }
+
+        /* =========================================================================
+           12. MENU 5: PRAKTIKUM ("MISI DETEKTIF KATA")
+           ========================================================================= */
+        let praktikumState = {
+            classifications: {}, // id -> 'Sinonim' | 'Antonim'
+            matches: {},         // clueIdx -> selectedWord
+            sentSin: '',
+            sentAnt: '',
+            conclusion: '',
+            submitted: false
+        };
+
+        const PRAKTIKUM_CLUES = [
+            { clue: '🌺 Bunga melati di taman sekolah sangat harum dan _____ dipandang.', opts: ['elok', 'gelap', 'malas'], ans: 'elok' },
+            { clue: '☀️ Siang hari terasa panas, sedangkan malam hari udara terasa _____.', opts: ['lekas', 'dingin', 'giat'], ans: 'dingin' },
+            { clue: '🏃 Karena sudah hampir bel masuk, Riko berjalan dengan _____ menuju kelas.', opts: ['lekas', 'rendah', 'sedih'], ans: 'lekas' },
+            { clue: '📚 Anak yang _____ belajar akan meraih prestasi, berbeda dengan anak yang malas.', opts: ['gelap', 'giat', 'kecil'], ans: 'giat' }
+        ];
+
+        function renderPraktikum(container) {
+            container.innerHTML = `
+                <div class="animate-pop space-y-6">
+                    <!-- Header Praktikum -->
+                    <div class="card-3d p-6 bg-gradient-to-r from-pink-600 to-rose-600 text-white border-rose-900">
+                        <span class="bg-amber-300 text-slate-900 font-nunito font-black text-xs px-3 py-1 rounded-full">MENU 5 • INVESTIGASI BAHASA</span>
+                        <h2 class="font-nunito font-black text-2xl sm:text-3xl mt-2">🕵️ Misi Detektif Kata: Temukan Pasangan Kata!</h2>
+                        <p class="text-rose-100 text-xs sm:text-sm mt-1">Amati 10 pasangan barang bukti kata, kelompokkan jenisnya, cocokkan kalimatnya, dan raih Lencana Detektif Kata!</p>
+                    </div>
+
+                    <!-- Langkah 1 & 2: Klasifikasi 10 Pasangan Kata -->
+                    <div class="card-3d p-6">
+                        <h3 class="font-nunito font-black text-lg sm:text-xl text-slate-800 mb-1">🔍 Langkah 1 & 2: Amati dan Kelompokkan 10 Pasangan Kata</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mb-4">Tentukan apakah setiap pasangan kata berikut termasuk <strong>Sinonim</strong> atau <strong>Antonim</strong>:</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${PRAKTIKUM_PAIRS.map(p => {
+                                const userChoice = praktikumState.classifications[p.id];
+                                const isCorrect = userChoice === p.type;
+                                return `
+                                    <div class="p-3.5 rounded-2xl border-2 ${userChoice ? (isCorrect ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300') : 'bg-slate-50 border-slate-200'} flex items-center justify-between gap-2">
+                                        <div class="font-nunito font-black text-sm sm:text-base text-slate-800">
+                                            <span class="text-slate-400 mr-1">${p.id}.</span> ${p.w1} — ${p.w2}
+                                        </div>
+                                        <div class="flex items-center gap-1.5">
+                                            <button onclick="classifyPraktikum(${p.id}, 'Sinonim')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${userChoice === 'Sinonim' ? 'bg-emerald-600 text-white shadow' : 'bg-white border border-slate-300 text-slate-700 hover:bg-emerald-50'}">
+                                                Sinonim
+                                            </button>
+                                            <button onclick="classifyPraktikum(${p.id}, 'Antonim')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${userChoice === 'Antonim' ? 'bg-rose-600 text-white shadow' : 'bg-white border border-slate-300 text-slate-700 hover:bg-rose-50'}">
+                                                Antonim
+                                            </button>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Langkah 3: Mencocokkan Kata dengan Kalimat -->
+                    <div class="card-3d p-6">
+                        <h3 class="font-nunito font-black text-lg sm:text-xl text-slate-800 mb-1">🧩 Langkah 3: Cocokkan Kata dengan Kalimat yang Sesuai</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mb-4">Pilih kata yang paling tepat untuk melengkapi petunjuk kalimat detektif:</p>
+
+                        <div class="space-y-3">
+                            ${PRAKTIKUM_CLUES.map((c, idx) => {
+                                const picked = praktikumState.matches[idx];
+                                return `
+                                    <div class="p-4 rounded-2xl bg-sky-50/70 border-2 border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                        <p class="text-sm font-semibold text-slate-800">${c.clue}</p>
+                                        <div class="flex gap-2 flex-shrink-0">
+                                            ${c.opts.map(opt => {
+                                                let cls = 'bg-white border-slate-300 text-slate-700 hover:bg-sky-100';
+                                                if (picked === opt) {
+                                                    cls = opt === c.ans ? 'bg-emerald-500 border-emerald-600 text-white font-bold' : 'bg-rose-500 border-rose-600 text-white';
+                                                }
+                                                return `
+                                                    <button onclick="matchPraktikumClue(${idx}, '${opt}')" class="px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold transition ${cls}">
+                                                        ${opt}
+                                                    </button>
+                                                `;
+                                            }).join('')}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Langkah 4 & 5: Membuat Kalimat & Kesimpulan -->
+                    <div class="card-3d p-6">
+                        <h3 class="font-nunito font-black text-lg sm:text-xl text-slate-800 mb-3">✍️ Langkah 4 & 5: Laporan Kalimat & Kesimpulan Detektif</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-xs font-extrabold text-emerald-700 mb-1">1. Buatlah 1 kalimat menggunakan kata bersinonim:</label>
+                                <input id="prak-sent-sin" type="text" value="${praktikumState.sentSin}" oninput="praktikumState.sentSin = this.value" placeholder="Contoh: Rina anak yang pintar dan pandai." class="w-full p-3 rounded-xl border-2 border-slate-200 focus:border-emerald-400 focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-rose-700 mb-1">2. Buatlah 1 kalimat menggunakan kata berantonim:</label>
+                                <input id="prak-sent-ant" type="text" value="${praktikumState.sentAnt}" oninput="praktikumState.sentAnt = this.value" placeholder="Contoh: Gajah besar sedangkan semut kecil." class="w-full p-3 rounded-xl border-2 border-slate-200 focus:border-rose-400 focus:outline-none text-sm">
+                            </div>
+                        </div>
+                        <div class="mb-5">
+                            <label class="block text-xs font-extrabold text-sky-800 mb-1">3. Tuliskan kesimpulan hasil investigasimu hari ini:</label>
+                            <textarea id="prak-conclusion" rows="2" oninput="praktikumState.conclusion = this.value" placeholder="Kesimpulan saya: Sinonim adalah... sedangkan antonim adalah..." class="w-full p-3 rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none text-sm">${praktikumState.conclusion}</textarea>
+                        </div>
+
+                        <button onclick="submitPraktikum()" class="btn-3d w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-600 text-white font-nunito font-black text-base">
+                            📋 Periksa & Tampilkan Hasil Praktikum
+                        </button>
+
+                        ${praktikumState.submitted ? renderPraktikumResultTable() : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function classifyPraktikum(id, type) {
+            praktikumState.classifications[id] = type;
+            const target = PRAKTIKUM_PAIRS.find(p => p.id === id);
+            AudioEngine.playSFX(target.type === type ? 'correct' : 'wrong');
+            renderPraktikum(document.getElementById('app-container'));
+        }
+
+        function matchPraktikumClue(idx, opt) {
+            praktikumState.matches[idx] = opt;
+            AudioEngine.playSFX(PRAKTIKUM_CLUES[idx].ans === opt ? 'correct' : 'wrong');
+            renderPraktikum(document.getElementById('app-container'));
+        }
+
+        function submitPraktikum() {
+            const correctClass = PRAKTIKUM_PAIRS.filter(p => praktikumState.classifications[p.id] === p.type).length;
+            const correctMatch = PRAKTIKUM_CLUES.filter((c, idx) => praktikumState.matches[idx] === c.ans).length;
+
+            if (correctClass < 10 || correctMatch < 4) {
+                AudioEngine.playSFX('wrong');
+                showModal('🕵️', 'Misi Belum Lengkap!', `Kamu baru mengelompokkan ${correctClass}/10 pasangan kata dengan benar dan ${correctMatch}/4 kalimat cocok. Periksa kembali yang masih berwarna merah ya!`);
+                return;
+            }
+
+            praktikumState.submitted = true;
+            markMenuCompleted('praktikum', 15);
+            unlockBadge('Detektif Kata');
+            renderPraktikum(document.getElementById('app-container'));
+        }
+
+        function renderPraktikumResultTable() {
+            return `
+                <div class="mt-6 pt-6 border-t-2 border-slate-200 animate-pop">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-nunito font-black text-lg text-emerald-700">✅ Tabel Hasil Investigasi Detektif Kata</h4>
+                        <span class="bg-amber-400 text-slate-900 font-nunito font-black text-xs px-3 py-1 rounded-full">🏅 LENCANA DETEKTIF KATA DIRAIH!</span>
+                    </div>
+                    <div class="overflow-x-auto rounded-2xl border-2 border-slate-200">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-sky-600 text-white font-nunito">
+                                <tr>
+                                    <th class="p-3">No</th>
+                                    <th class="p-3">Kata</th>
+                                    <th class="p-3">Pasangan</th>
+                                    <th class="p-3">Jenis Hubungan</th>
+                                    <th class="p-3">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                ${PRAKTIKUM_PAIRS.map(p => `
+                                    <tr>
+                                        <td class="p-2.5 font-bold">${p.id}</td>
+                                        <td class="p-2.5 font-semibold">${p.w1}</td>
+                                        <td class="p-2.5 font-semibold">${p.w2}</td>
+                                        <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${p.type === 'Sinonim' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${p.type}</span></td>
+                                        <td class="p-2.5 text-emerald-600 font-bold">✔️ Benar</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =========================================================================
+           13. MENU 6: GAME EDUKASI (4 PERMAINAN INTERAKTIF LENGKAP)
+           ========================================================================= */
+        let activeGame = null;
+        let timerInterval = null;
+
+        function clearGameTimers() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function renderGameHub(container) {
+            clearGameTimers();
+            activeGame = null;
+            const games = [
+                { id: 'g1', title: 'Game 1: Pasangkan Kata', desc: 'Cocokkan 10 pasangan kartu sinonim & antonim!', icon: '🃏', color: 'from-sky-400 to-blue-600', tag: '10 Pasangan' },
+                { id: 'g2', title: 'Game 2: Berburu Harta Karun', desc: 'Jawab 10 tantangan untuk membuka peti emas!', icon: '🏴‍☠️', color: 'from-amber-400 to-orange-600', tag: '10 Tantangan' },
+                { id: 'g3', title: 'Game 3: Roda Kata', desc: 'Putar roda keberuntungan dan tebak maknanya!', icon: '🎡', color: 'from-emerald-400 to-teal-600', tag: 'Kata Acak' },
+                { id: 'g4', title: 'Game 4: Tantangan Cepat Tepat', desc: 'Adu kecepatan berpikir! 15 detik per soal!', icon: '⏱️', color: 'from-rose-500 to-pink-600', tag: '15 Detik/Soal' }
+            ];
+
+            container.innerHTML = `
+                <div class="animate-pop">
+                    <div class="card-3d p-6 mb-6 bg-gradient-to-r from-orange-500 to-red-500 text-white border-red-800">
+                        <span class="bg-yellow-300 text-slate-900 font-nunito font-black text-xs px-3 py-1 rounded-full">MENU 6 • ARENA BERMAIN</span>
+                        <h2 class="font-nunito font-black text-2xl sm:text-3xl mt-2">🎮 Game Edukasi Petualangan Kata</h2>
+                        <p class="text-orange-100 text-xs sm:text-sm mt-1">Pilih salah satu dari 4 permainan di bawah ini untuk mengasah kemampuanmu dan meraih bintang!</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        ${games.map(g => `
+                            <button onclick="startGame('${g.id}')" class="card-3d card-3d-hover p-6 text-left flex items-center gap-4 group">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br ${g.color} flex items-center justify-center text-4xl text-white shadow-lg flex-shrink-0 group-hover:rotate-6 transition">
+                                    ${g.icon}
+                                </div>
+                                <div>
+                                    <span class="inline-block bg-amber-100 text-amber-800 text-[11px] font-black px-2.5 py-0.5 rounded-full mb-1">${g.tag}</span>
+                                    <h3 class="font-nunito font-black text-xl text-slate-800 group-hover:text-orange-600 transition">${g.title}</h3>
+                                    <p class="text-xs sm:text-sm text-slate-500 mt-1">${g.desc}</p>
+                                </div>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function startGame(gameId) {
+            AudioEngine.playSFX('click');
+            clearGameTimers();
+            activeGame = gameId;
+            const container = document.getElementById('app-container');
+            if (gameId === 'g1') initGame1(container);
+            else if (gameId === 'g2') initGame2(container);
+            else if (gameId === 'g3') initGame3(container);
+            else if (gameId === 'g4') initGame4(container);
+        }
+
+        /* --- GAME 1: PASANGKAN KATA (10 PASANGAN) --- */
+        let g1State = {};
+        function initGame1(container) {
+            const leftCards = PRAKTIKUM_PAIRS.map(p => ({ id: p.id, text: p.w1, type: p.type })).sort(() => Math.random() - 0.5);
+            const rightCards = PRAKTIKUM_PAIRS.map(p => ({ id: p.id, text: p.w2, type: p.type })).sort(() => Math.random() - 0.5);
+            g1State = { leftCards, rightCards, selectedLeft: null, matchedIds: [], score: 0 };
+            renderGame1(container);
+        }
+
+        function renderGame1(container) {
+            const finished = g1State.matchedIds.length === 10;
+            if (finished) {
+                AudioEngine.playSFX('win');
+                launchConfetti();
+                markMenuCompleted('game', 10);
+            }
+
+            container.innerHTML = `
+                <div class="card-3d p-5 sm:p-8 animate-pop">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b-2 border-slate-100">
+                        <div>
+                            <button onclick="renderGameHub(document.getElementById('app-container'))" class="text-xs font-extrabold text-sky-600 hover:underline mb-1">⬅️ Kembali ke Daftar Game</button>
+                            <h2 class="font-nunito font-black text-2xl text-slate-800">🃏 Game 1: Pasangkan Kata (10 Pasangan)</h2>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="bg-amber-100 text-amber-800 font-nunito font-black px-4 py-1.5 rounded-full">Skor: ${g1State.score}</span>
+                            <button onclick="initGame1(document.getElementById('app-container'))" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">🔄 Ulangi</button>
+                        </div>
+                    </div>
+
+                    ${finished ? `
+                        <div class="text-center py-8 bg-emerald-50 rounded-3xl border-2 border-emerald-300">
+                            <div class="text-6xl mb-3">🌟🏆🌟</div>
+                            <h3 class="font-nunito font-black text-2xl text-emerald-800">Luar Biasa! Semua 10 Pasangan Cocok!</h3>
+                            <p class="text-slate-600 mt-1 mb-5">Skor Akhir Kamu: <strong>${g1State.score}</strong></p>
+                            <button onclick="initGame1(document.getElementById('app-container'))" class="btn-3d px-6 py-3 rounded-2xl bg-emerald-500 text-white font-nunito font-black">Main Lagi 🔄</button>
+                        </div>
+                    ` : `
+                        <p class="text-xs sm:text-sm text-slate-600 mb-4">Klik satu kartu kata di <strong>Kolom Kiri</strong>, lalu klik pasangan sinonim atau antonimnya di <strong>Kolom Kanan</strong>!</p>
+                        <div class="grid grid-cols-2 gap-4 sm:gap-8">
+                            <div class="space-y-2.5">
+                                <div class="text-center font-nunito font-black text-xs uppercase text-sky-700 bg-sky-100 py-1 rounded-lg">Kata Utama</div>
+                                ${g1State.leftCards.map(c => {
+                                    const isMatched = g1State.matchedIds.includes(c.id);
+                                    const isSelected = g1State.selectedLeft === c.id;
+                                    return `
+                                        <button ${isMatched ? 'disabled' : ''} onclick="selectG1Left(${c.id})" class="w-full p-3 rounded-xl font-nunito font-extrabold text-sm sm:text-base border-2 transition ${isMatched ? 'bg-emerald-100 border-emerald-300 text-emerald-700 opacity-60' : isSelected ? 'bg-sky-600 border-sky-800 text-white scale-105 shadow-md' : 'bg-white border-slate-200 hover:border-sky-400 text-slate-800'}">
+                                            ${c.text} <span class="text-[10px] font-normal opacity-80">(${c.type})</span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                            <div class="space-y-2.5">
+                                <div class="text-center font-nunito font-black text-xs uppercase text-orange-700 bg-orange-100 py-1 rounded-lg">Pasangan Kata</div>
+                                ${g1State.rightCards.map(c => {
+                                    const isMatched = g1State.matchedIds.includes(c.id);
+                                    return `
+                                        <button ${isMatched ? 'disabled' : ''} onclick="selectG1Right(${c.id})" class="w-full p-3 rounded-xl font-nunito font-extrabold text-sm sm:text-base border-2 transition ${isMatched ? 'bg-emerald-100 border-emerald-300 text-emerald-700 opacity-60' : 'bg-white border-slate-200 hover:border-orange-400 text-slate-800'}">
+                                            ${c.text}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function selectG1Left(id) {
+            AudioEngine.playSFX('click');
+            g1State.selectedLeft = id;
+            renderGame1(document.getElementById('app-container'));
+        }
+
+        function selectG1Right(id) {
+            if (!g1State.selectedLeft) {
+                showToast('Pilih kartu di Kolom Kiri terlebih dahulu! 👈');
+                return;
+            }
+            if (g1State.selectedLeft === id) {
+                AudioEngine.playSFX('correct');
+                g1State.matchedIds.push(id);
+                g1State.score += 10;
+                g1State.selectedLeft = null;
+                addStars(1);
+            } else {
+                AudioEngine.playSFX('wrong');
+                g1State.score = Math.max(0, g1State.score - 2);
+                g1State.selectedLeft = null;
+                showToast('Belum cocok! Coba pasangkan lagi ya.');
+            }
+            renderGame1(document.getElementById('app-container'));
+        }
+
+        /* --- GAME 2: BERBURU HARTA KARUN (10 TANTANGAN) --- */
+        let g2State = {};
+        function initGame2(container) {
+            g2State = { step: 0, score: 0, feedback: null };
+            renderGame2(container);
+        }
+
+        function renderGame2(container) {
+            const finished = g2State.step >= GAME_BANK.length;
+            if (finished) {
+                AudioEngine.playSFX('win');
+                launchConfetti();
+                markMenuCompleted('game', 10);
+            }
+
+            const q = GAME_BANK[g2State.step];
+            container.innerHTML = `
+                <div class="card-3d p-5 sm:p-8 animate-pop">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b-2 border-slate-100">
+                        <div>
+                            <button onclick="renderGameHub(document.getElementById('app-container'))" class="text-xs font-extrabold text-sky-600 hover:underline mb-1">⬅️ Kembali ke Daftar Game</button>
+                            <h2 class="font-nunito font-black text-2xl text-slate-800">🏴‍☠️ Game 2: Berburu Harta Karun</h2>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-amber-100 text-amber-800 font-nunito font-black px-3 py-1 rounded-full text-sm">🔑 Kunci: ${g2State.step}/10</span>
+                            <button onclick="initGame2(document.getElementById('app-container'))" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-extrabold">🔄 Ulangi</button>
+                        </div>
+                    </div>
+
+                    <!-- Peta Langkah Harta Karun -->
+                    <div class="flex items-center justify-between gap-1 bg-amber-50 p-3 rounded-2xl border-2 border-amber-200 mb-6 overflow-x-auto">
+                        ${Array.from({ length: 10 }, (_, i) => `
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black flex-shrink-0 ${i < g2State.step ? 'bg-emerald-500 text-white' : i === g2State.step ? 'bg-orange-500 text-white animate-bounce' : 'bg-white text-slate-400 border border-slate-300'}">
+                                ${i < g2State.step ? '🔑' : i + 1}
+                            </div>
+                        `).join('')}
+                        <div class="text-2xl ml-1">${finished ? '💎👑' : '🧰'}</div>
+                    </div>
+
+                    ${finished ? `
+                        <div class="text-center py-8 bg-gradient-to-b from-amber-100 to-yellow-50 rounded-3xl border-4 border-amber-400">
+                            <div class="text-6xl mb-3">🧰✨💎👑</div>
+                            <h3 class="font-nunito font-black text-2xl sm:text-3xl text-amber-900">Peti Harta Karun Terbuka!</h3>
+                            <p class="text-slate-700 mt-2 mb-5">Selamat! Kamu berhasil mengumpulkan 10 Kunci Emas dengan skor <strong>${g2State.score}</strong>!</p>
+                            <button onclick="initGame2(document.getElementById('app-container'))" class="btn-3d px-6 py-3 rounded-2xl bg-orange-500 text-white font-nunito font-black">Berburu Lagi 🔄</button>
+                        </div>
+                    ` : `
+                        <div class="bg-sky-50 p-6 rounded-3xl border-2 border-sky-200 text-center mb-5">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-black uppercase mb-2 ${q.targetType === 'Sinonim' ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'}">
+                                Tantangan ${g2State.step + 1}: Cari ${q.targetType}
+                            </span>
+                            <p class="text-sm text-slate-600 mb-1">Untuk membuka kunci berikutnya, temukan <strong>${q.targetType}</strong> dari kata:</p>
+                            <h3 class="font-nunito font-black text-3xl sm:text-4xl text-sky-800 my-2">"${q.word}"</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${q.options.map(opt => `
+                                <button onclick="answerGame2('${opt}')" class="btn-3d py-4 px-5 rounded-2xl bg-white hover:bg-amber-50 border-2 border-amber-300 font-nunito font-black text-lg text-slate-800">
+                                    🗝️ ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function answerGame2(opt) {
+            const q = GAME_BANK[g2State.step];
+            if (opt === q.answer) {
+                AudioEngine.playSFX('correct');
+                g2State.step++;
+                g2State.score += 10;
+                addStars(1);
+                renderGame2(document.getElementById('app-container'));
+            } else {
+                AudioEngine.playSFX('wrong');
+                showToast('Kunci belum cocok! Coba pilih jawaban lain.');
+            }
+        }
+
+        /* --- GAME 3: RODA KATA (CANVAS WHEEL INTERAKTIF) --- */
+        let g3State = { angle: 0, spinning: false, selectedIdx: null, score: 0, answered: false };
+
+        function initGame3(container) {
+            g3State = { angle: 0, spinning: false, selectedIdx: null, score: 0, answered: false };
+            renderGame3(container);
+        }
+
+        function renderGame3(container) {
+            const currentItem = g3State.selectedIdx !== null ? GAME_BANK[g3State.selectedIdx] : null;
+            container.innerHTML = `
+                <div class="card-3d p-5 sm:p-8 animate-pop">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b-2 border-slate-100">
+                        <div>
+                            <button onclick="renderGameHub(document.getElementById('app-container'))" class="text-xs font-extrabold text-sky-600 hover:underline mb-1">⬅️ Kembali ke Daftar Game</button>
+                            <h2 class="font-nunito font-black text-2xl text-slate-800">🎡 Game 3: Roda Kata</h2>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="bg-emerald-100 text-emerald-800 font-nunito font-black px-4 py-1.5 rounded-full">Skor: ${g3State.score}</span>
+                            <button onclick="initGame3(document.getElementById('app-container'))" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-extrabold">🔄 Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                        <!-- Area Roda Putar -->
+                        <div class="flex flex-col items-center">
+                            <div class="relative w-64 h-64 sm:w-72 sm:h-72">
+                                <!-- Penunjuk Atas -->
+                                <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-10 text-3xl drop-shadow">🔻</div>
+                                <canvas id="wheel-canvas" width="300" height="300" class="w-full h-full rounded-full shadow-xl border-4 border-amber-400"></canvas>
+                            </div>
+                            <button onclick="spinWordWheel()" ${g3State.spinning ? 'disabled' : ''} class="btn-3d mt-5 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-nunito font-black text-lg">
+                                ${g3State.spinning ? 'Berputar...' : '🎡 PUTAR RODA!'}
+                            </button>
+                        </div>
+
+                        <!-- Area Tantangan Kata Terpilih -->
+                        <div class="bg-sky-50 p-6 rounded-3xl border-2 border-sky-200 min-h-[260px] flex flex-col justify-center">
+                            ${!currentItem ? `
+                                <div class="text-center text-slate-500">
+                                    <div class="text-5xl mb-3">👈🎡</div>
+                                    <p class="font-nunito font-bold text-lg text-slate-700">Klik tombol "PUTAR RODA!" untuk mendapatkan tantangan kata acak!</p>
+                                </div>
+                            ` : `
+                                <div class="animate-pop">
+                                    <span class="inline-block px-3 py-1 rounded-full text-xs font-black uppercase mb-2 ${currentItem.targetType === 'Sinonim' ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'}">
+                                        Cari ${currentItem.targetType} dari kata:
+                                    </span>
+                                    <h3 class="font-nunito font-black text-3xl text-sky-900 mb-4">"${currentItem.word}"</h3>
+                                    <div class="grid grid-cols-2 gap-2.5">
+                                        ${currentItem.options.map(opt => `
+                                            <button ${g3State.answered ? 'disabled' : ''} onclick="answerGame3('${opt}')" class="btn-3d py-3 px-4 rounded-xl font-nunito font-extrabold text-sm border-2 ${g3State.answered ? (opt === currentItem.answer ? 'bg-emerald-500 text-white border-emerald-700' : 'bg-slate-100 text-slate-400 border-slate-200') : 'bg-white hover:bg-amber-50 text-slate-800 border-sky-300'}">
+                                                ${opt}
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                    ${g3State.answered ? `<p class="mt-3 text-xs font-bold text-emerald-700">✨ Klik "PUTAR RODA!" lagi untuk ronde berikutnya!</p>` : ''}
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `;
+            drawWordWheel();
+        }
+
+        function drawWordWheel() {
+            const canvas = document.getElementById('wheel-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            const radius = cx - 6;
+            const arc = (2 * Math.PI) / GAME_BANK.length;
+            const colors = ['#3B82F6', '#FACC15', '#F97316', '#22C55E', '#EC4899', '#8B5CF6', '#06B6D4', '#EAB308', '#EF4444', '#10B981'];
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            GAME_BANK.forEach((item, i) => {
+                const start = g3State.angle + i * arc;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, start, start + arc);
+                ctx.fillStyle = colors[i % colors.length];
+                ctx.fill();
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(start + arc / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 14px Nunito, sans-serif';
+                ctx.fillText(item.word, radius - 16, 5);
+                ctx.restore();
+            });
+
+            // Titik Tengah
+            ctx.beginPath();
+            ctx.arc(cx, cy, 22, 0, 2 * Math.PI);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.strokeStyle = '#F59E0B';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+        }
+
+        function spinWordWheel() {
+            if (g3State.spinning) return;
+            g3State.spinning = true;
+            g3State.answered = false;
+            g3State.selectedIdx = null;
+            renderGame3(document.getElementById('app-container'));
+
+            const spinDuration = 2600;
+            const startAngle = g3State.angle;
+            const extraSpins = (Math.random() * 4 + 5) * 2 * Math.PI;
+            const startTime = performance.now();
+
+            function animateSpin(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / spinDuration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                g3State.angle = startAngle + extraSpins * easeOut;
+                drawWordWheel();
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateSpin);
+                } else {
+                    g3State.spinning = false;
+                    // Hitung segmen tepat di bawah panah atas (sudut 1.5 * PI)
+                    const arc = (2 * Math.PI) / GAME_BANK.length;
+                    const normalized = ((1.5 * Math.PI - g3State.angle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+                    g3State.selectedIdx = Math.floor(normalized / arc) % GAME_BANK.length;
+                    AudioEngine.playSFX('click');
+                    renderGame3(document.getElementById('app-container'));
+                }
+            }
+            requestAnimationFrame(animateSpin);
+        }
+
+        function answerGame3(opt) {
+            const item = GAME_BANK[g3State.selectedIdx];
+            g3State.answered = true;
+            if (opt === item.answer) {
+                AudioEngine.playSFX('correct');
+                g3State.score += 10;
+                addStars(2, 'Roda Kata Benar');
+                markMenuCompleted('game', 5);
+            } else {
+                AudioEngine.playSFX('wrong');
+                showToast(`Kurang tepat! Jawaban yang benar adalah "${item.answer}".`);
+            }
+            renderGame3(document.getElementById('app-container'));
+        }
+
+        /* --- GAME 4: TANTANGAN CEPAT TEPAT (15 DETIK PER SOAL, 10 SOAL) --- */
+        let g4State = {};
+        function initGame4(container) {
+            clearGameTimers();
+            g4State = { idx: 0, score: 0, timeLeft: 15, finished: false };
+            renderGame4(container);
+            startG4Timer();
+        }
+
+        function startG4Timer() {
+            clearGameTimers();
+            timerInterval = setInterval(() => {
+                if (activeGame !== 'g4' || g4State.finished) {
+                    clearGameTimers();
+                    return;
+                }
+                g4State.timeLeft--;
+                const bar = document.getElementById('g4-timer-bar');
+                const txt = document.getElementById('g4-timer-text');
+                if (bar) bar.style.width = `${(g4State.timeLeft / 15) * 100}%`;
+                if (txt) txt.textContent = `${g4State.timeLeft}s`;
+
+                if (g4State.timeLeft <= 0) {
+                    AudioEngine.playSFX('wrong');
+                    nextG4Question();
+                }
+            }, 1000);
+        }
+
+        function nextG4Question() {
+            g4State.idx++;
+            g4State.timeLeft = 15;
+            if (g4State.idx >= GAME_BANK.length) {
+                g4State.finished = true;
+                clearGameTimers();
+                AudioEngine.playSFX('win');
+                launchConfetti();
+                markMenuCompleted('game', 10);
+            }
+            renderGame4(document.getElementById('app-container'));
+        }
+
+        function answerGame4(opt) {
+            const q = GAME_BANK[g4State.idx];
+            if (opt === q.answer) {
+                AudioEngine.playSFX('correct');
+                g4State.score += 10;
+                addStars(1);
+            } else {
+                AudioEngine.playSFX('wrong');
+            }
+            nextG4Question();
+        }
+
+        function renderGame4(container) {
+            const q = GAME_BANK[g4State.idx];
+            container.innerHTML = `
+                <div class="card-3d p-5 sm:p-8 animate-pop">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b-2 border-slate-100">
+                        <div>
+                            <button onclick="renderGameHub(document.getElementById('app-container'))" class="text-xs font-extrabold text-sky-600 hover:underline mb-1">⬅️ Kembali ke Daftar Game</button>
+                            <h2 class="font-nunito font-black text-2xl text-slate-800">⏱️ Game 4: Tantangan Cepat Tepat</h2>
+                        </div>
+                        <span class="bg-rose-100 text-rose-800 font-nunito font-black px-4 py-1.5 rounded-full">Skor: ${g4State.score}/100</span>
+                    </div>
+
+                    ${g4State.finished ? `
+                        <div class="text-center py-8 bg-amber-50 rounded-3xl border-4 border-amber-300">
+                            <div class="text-6xl mb-3">⚡🏆⚡</div>
+                            <h3 class="font-nunito font-black text-2xl sm:text-3xl text-slate-800">Tantangan Selesai!</h3>
+                            <p class="text-slate-600 mt-2 mb-5">Skor Kecepatanmu: <strong class="text-2xl text-orange-600">${g4State.score} / 100</strong></p>
+                            <button onclick="initGame4(document.getElementById('app-container'))" class="btn-3d px-6 py-3 rounded-2xl bg-rose-500 text-white font-nunito font-black">Main Lagi 🔄</button>
+                        </div>
+                    ` : `
+                        <!-- Bar Waktu 15 Detik -->
+                        <div class="mb-5">
+                            <div class="flex justify-between text-xs font-black text-rose-600 mb-1">
+                                <span>Soal ${g4State.idx + 1} dari 10</span>
+                                <span id="g4-timer-text">${g4State.timeLeft}s</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+                                <div id="g4-timer-bar" class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-1000" style="width: ${(g4State.timeLeft / 15) * 100}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-3xl bg-slate-900 text-white text-center mb-5">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-black uppercase mb-2 ${q.targetType === 'Sinonim' ? 'bg-emerald-500' : 'bg-rose-500'}">
+                                Cari ${q.targetType}!
+                            </span>
+                            <h3 class="font-nunito font-black text-3xl sm:text-4xl">${q.word}</h3>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            ${q.options.map(opt => `
+                                <button onclick="answerGame4('${opt}')" class="btn-3d py-4 px-4 rounded-2xl bg-white hover:bg-sky-50 border-2 border-sky-300 font-nunito font-black text-lg text-slate-800">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        /* =========================================================================
+           14. MENU 7: LKPD DIGITAL ("AYO MENJADI DETEKTIF SINONIM DAN ANTONIM!")
+           ========================================================================= */
+        const LKPD_KEYS = {
+            sinonim: [
+                { word: 'Pandai', valid: ['pintar', 'cerdas', 'cakap', 'mahir'] },
+                { word: 'Indah', valid: ['elok', 'cantik', 'permai', 'molek', 'bagus'] },
+                { word: 'Senang', valid: ['gembira', 'bahagia', 'ceria', 'riang'] },
+                { word: 'Cepat', valid: ['lekas', 'kilat', 'tangkas', 'segera'] },
+                { word: 'Rajin', valid: ['giat', 'tekun', 'getol'] }
+            ],
+            antonim: [
+                { word: 'Tinggi', valid: ['rendah', 'pendek'] },
+                { word: 'Panas', valid: ['dingin', 'sejuk'] },
+                { word: 'Besar', valid: ['kecil', 'mungil'] },
+                { word: 'Terang', valid: ['gelap', 'redup', 'suram'] },
+                { word: 'Rajin', valid: ['malas'] }
+            ]
+        };
+
+        let lkpdChecked = false;
+
+        function renderLKPD(container) {
+            container.innerHTML = `
+                <div class="animate-pop">
+                    <div class="card-3d p-6 sm:p-10 print-only-area bg-white border-4 border-sky-300">
+                        <!-- Kop LKPD Sekolah -->
+                        <div class="border-b-4 border-double border-slate-800 pb-4 mb-6 text-center">
+                            <span class="bg-cyan-100 text-cyan-800 font-extrabold text-xs px-3 py-1 rounded-full no-print">MENU 7 • LEMBAR KERJA PESERTA DIDIK</span>
+                            <h2 class="font-nunito font-black text-xl sm:text-3xl text-slate-900 mt-2 uppercase">
+                                LKPD: AYO MENJADI DETEKTIF SINONIM DAN ANTONIM!
+                            </h2>
+                            <p class="text-xs sm:text-sm font-bold text-slate-600 mt-1">
+                                Mata Pelajaran: Bahasa Indonesia • Kelas V SD (Fase C) • SDN 2 Kuripan
+                            </p>
+                        </div>
+
+                        <!-- Identitas Siswa -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-sky-50 p-4 rounded-2xl border-2 border-sky-200 mb-6">
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-700 mb-1">Nama Siswa:</label>
+                                <input type="text" value="${appState.studentName}" oninput="appState.studentName = this.value; saveState();" placeholder="Tulis nama lengkap..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-700 mb-1">Kelas:</label>
+                                <input type="text" value="${appState.studentClass}" oninput="appState.studentClass = this.value; saveState();" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-700 mb-1">Nomor Absen:</label>
+                                <input type="text" value="${appState.studentAbsen}" oninput="appState.studentAbsen = this.value; saveState();" placeholder="Contoh: 07" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
+                            </div>
+                        </div>
+
+                        <!-- Kegiatan 1 & 2 Berdampingan -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <!-- Kegiatan 1: Sinonim -->
+                            <div class="p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40">
+                                <h3 class="font-nunito font-black text-base sm:text-lg text-emerald-800 mb-2">Kegiatan 1 – Menentukan Sinonim</h3>
+                                <p class="text-xs text-slate-600 mb-3">Tuliskan pasangan kata yang memiliki makna sama atau hampir sama:</p>
+                                <table class="w-full text-sm">
+                                    <thead>
+                                        <tr class="bg-emerald-600 text-white">
+                                            <th class="p-2 rounded-tl-lg w-10">No</th>
+                                            <th class="p-2 text-left">Kata</th>
+                                            <th class="p-2 rounded-tr-lg text-left">Sinonim (=)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-emerald-200 bg-white">
+                                        ${LKPD_KEYS.sinonim.map((item, i) => {
+                                            const val = appState.lkpd.sinonim[i] || '';
+                                            const isOk = item.valid.includes(val.trim().toLowerCase());
+                                            return `
+                                                <tr>
+                                                    <td class="p-2 text-center font-bold">${i + 1}</td>
+                                                    <td class="p-2 font-bold text-slate-800">${item.word}</td>
+                                                    <td class="p-2">
+                                                        <input type="text" value="${val}" oninput="appState.lkpd.sinonim[${i}] = this.value" placeholder="Isi sinonim..." class="w-full px-2.5 py-1.5 rounded-lg border ${lkpdChecked ? (isOk ? 'border-emerald-500 bg-emerald-50' : 'border-rose-500 bg-rose-50') : 'border-slate-300'} text-sm font-semibold">
+                                                        ${lkpdChecked && !isOk ? `<span class="text-[11px] text-rose-600 font-bold block mt-0.5">Saran: ${item.valid[0]}</span>` : ''}
+                                                    </td>
+                                                </tr>
+                                            `;
+                                        }).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Kegiatan 2: Antonim -->
+                            <div class="p-4 rounded-2xl border-2 border-rose-200 bg-rose-50/40">
+                                <h3 class="font-nunito font-black text-base sm:text-lg text-rose-800 mb-2">Kegiatan 2 – Menentukan Antonim</h3>
+                                <p class="text-xs text-slate-600 mb-3">Tuliskan pasangan kata yang memiliki makna berlawanan:</p>
+                                <table class="w-full text-sm">
+                                    <thead>
+                                        <tr class="bg-rose-600 text-white">
+                                            <th class="p-2 rounded-tl-lg w-10">No</th>
+                                            <th class="p-2 text-left">Kata</th>
+                                            <th class="p-2 rounded-tr-lg text-left">Antonim (><)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-rose-200 bg-white">
+                                        ${LKPD_KEYS.antonim.map((item, i) => {
+                                            const val = appState.lkpd.antonim[i] || '';
+                                            const isOk = item.valid.includes(val.trim().toLowerCase());
+                                            return `
+                                                <tr>
+                                                    <td class="p-2 text-center font-bold">${i + 1}</td>
+                                                    <td class="p-2 font-bold text-slate-800">${item.word}</td>
+                                                    <td class="p-2">
+                                                        <input type="text" value="${val}" oninput="appState.lkpd.antonim[${i}] = this.value" placeholder="Isi antonim..." class="w-full px-2.5 py-1.5 rounded-lg border ${lkpdChecked ? (isOk ? 'border-emerald-500 bg-emerald-50' : 'border-rose-500 bg-rose-50') : 'border-slate-300'} text-sm font-semibold">
+                                                        ${lkpdChecked && !isOk ? `<span class="text-[11px] text-rose-600 font-bold block mt-0.5">Saran: ${item.valid[0]}</span>` : ''}
+                                                    </td>
+                                                </tr>
+                                            `;
+                                        }).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Kegiatan 3, 4, 5: Uraian Terbuka -->
+                        <div class="space-y-4 mb-6">
+                            <div class="p-4 rounded-2xl border-2 border-sky-200 bg-sky-50/40">
+                                <h3 class="font-nunito font-black text-base text-sky-900 mb-2">Kegiatan 3 – Membuat Dua Kalimat Menggunakan Pasangan Sinonim</h3>
+                                <input type="text" value="${appState.lkpd.kalimatSinonim1}" oninput="appState.lkpd.kalimatSinonim1 = this.value" placeholder="1. Kalimat pertama menggunakan sinonim..." class="w-full p-2.5 rounded-xl border border-slate-300 text-sm mb-2">
+                                <input type="text" value="${appState.lkpd.kalimatSinonim2}" oninput="appState.lkpd.kalimatSinonim2 = this.value" placeholder="2. Kalimat kedua menggunakan sinonim..." class="w-full p-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+
+                            <div class="p-4 rounded-2xl border-2 border-amber-200 bg-amber-50/40">
+                                <h3 class="font-nunito font-black text-base text-amber-900 mb-2">Kegiatan 4 – Membuat Dua Kalimat Menggunakan Pasangan Antonim</h3>
+                                <input type="text" value="${appState.lkpd.kalimatAntonim1}" oninput="appState.lkpd.kalimatAntonim1 = this.value" placeholder="1. Kalimat pertama menggunakan antonim..." class="w-full p-2.5 rounded-xl border border-slate-300 text-sm mb-2">
+                                <input type="text" value="${appState.lkpd.kalimatAntonim2}" oninput="appState.lkpd.kalimatAntonim2 = this.value" placeholder="2. Kalimat kedua menggunakan antonim..." class="w-full p-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+
+                            <div class="p-4 rounded-2xl border-2 border-indigo-200 bg-indigo-50/40">
+                                <h3 class="font-nunito font-black text-base text-indigo-900 mb-2">Kegiatan 5 – Kesimpulan Pembelajaran</h3>
+                                <textarea rows="2" oninput="appState.lkpd.kesimpulan = this.value" placeholder="Tuliskan kesimpulanmu tentang perbedaan sinonim dan antonim..." class="w-full p-2.5 rounded-xl border border-slate-300 text-sm">${appState.lkpd.kesimpulan}</textarea>
+                            </div>
+                        </div>
+
+                        <!-- Rubrik Penilaian Guru untuk Jawaban Terbuka -->
+                        <div class="p-4 rounded-2xl bg-slate-100 border border-slate-300 mb-6 text-xs">
+                            <h4 class="font-nunito font-black text-sm text-slate-800 mb-1.5">📋 Rubrik Penilaian Guru (Kegiatan 3, 4, dan 5):</h4>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700">
+                                <li><strong>Skor 4 (Sangat Baik):</strong> Kalimat efektif, ejaan & tanda baca tepat, penggunaan sinonim/antonim sesuai konteks, kesimpulan lengkap.</li>
+                                <li><strong>Skor 3 (Baik):</strong> Kalimat cukup efektif, terdapat 1–2 kekeliruan ejaan ringan, penggunaan kata sudah tepat.</li>
+                                <li><strong>Skor 2 (Cukup):</strong> Kalimat kurang lengkap namun pasangan kata masih dapat dipahami.</li>
+                                <li><strong>Skor 1 (Perlu Bimbingan):</strong> Kalimat belum sesuai dengan konsep sinonim/antonim.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Tombol Aksi LKPD -->
+                        <div class="flex flex-wrap items-center gap-3 no-print">
+                            <button onclick="checkLKPDObjective()" class="btn-3d px-5 py-3 rounded-2xl bg-emerald-500 text-white font-nunito font-black text-sm">
+                                ✅ Periksa Jawaban (Kegiatan 1 & 2)
+                            </button>
+                            <button onclick="saveLKPD()" class="btn-3d px-5 py-3 rounded-2xl bg-sky-600 text-white font-nunito font-black text-sm">
+                                💾 Simpan Hasil LKPD
+                            </button>
+                            <button onclick="window.print()" class="btn-3d px-5 py-3 rounded-2xl bg-amber-400 text-slate-900 font-nunito font-black text-sm">
+                                🖨️ Cetak / Unduh PDF LKPD
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkLKPDObjective() {
+            lkpdChecked = true;
+            saveState();
+            let benar = 0;
+            LKPD_KEYS.sinonim.forEach((item, i) => {
+                if (item.valid.includes((appState.lkpd.sinonim[i] || '').trim().toLowerCase())) benar++;
+            });
+            LKPD_KEYS.antonim.forEach((item, i) => {
+                if (item.valid.includes((appState.lkpd.antonim[i] || '').trim().toLowerCase())) benar++;
+            });
+
+            if (benar === 10) {
+                AudioEngine.playSFX('win');
+                markMenuCompleted('lkpd', 15);
+                showModal('🌟', 'Hebat Sekali!', 'Semua 10 jawaban objektif pada Kegiatan 1 dan 2 BENAR! Jangan lupa lengkapi Kegiatan 3–5 dan cetak LKPD untuk dinilai Bapak/Ibu Guru.');
+            } else {
+                AudioEngine.playSFX('correct');
+                showModal('📝', 'Hasil Pemeriksaan Kegiatan 1 & 2', `Kamu menjawab benar ${benar} dari 10 soal isian kata. Perhatikan saran kata berwarna merah untuk memperbaiki jawabanmu ya!`);
+            }
+            renderLKPD(document.getElementById('app-container'));
+        }
+
+        function saveLKPD() {
+            saveState();
+            AudioEngine.playSFX('correct');
+            markMenuCompleted('lkpd', 5);
+            showToast('Hasil LKPD berhasil disimpan di browser! 💾');
+        }
+
+        /* =========================================================================
+           15. MENU 8: EVALUASI PEMBELAJARAN (15 SOAL + SERTIFIKAT DIGITAL)
+           ========================================================================= */
+        let evalState = {
+            started: false,
+            currentIdx: 0,
+            selectedOpt: null,
+            locked: false,
+            answers: [], // array of { qIdx, picked, isCorrect }
+            finished: false
+        };
+
+        function renderEvaluasiIntro(container) {
+            evalState = { started: false, currentIdx: 0, selectedOpt: null, locked: false, answers: [], finished: false };
+            container.innerHTML = `
+                <div class="animate-pop max-w-3xl mx-auto">
+                    <div class="card-3d p-6 sm:p-10 text-center">
+                        <span class="bg-amber-100 text-amber-800 font-extrabold text-xs px-3 py-1 rounded-full">MENU 8 • TES AKHIR PEMAHAMAN</span>
+                        <div class="text-6xl my-4">🏆</div>
+                        <h2 class="font-nunito font-black text-2xl sm:text-4xl text-slate-800 mb-2">Evaluasi Petualangan Kata</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mb-6">
+                            Uji pemahamanmu melalui <strong>15 soal pilihan ganda</strong> (Konsep, Sinonim & Antonim, serta Penerapan Kalimat).
+                        </p>
+
+                        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 text-left text-xs sm:text-sm space-y-2 mb-6">
+                            <p>📌 <strong>Aturan Evaluasi:</strong></p>
+                            <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                <li>Soal muncul satu per satu. Pilih jawaban A, B, C, atau D lalu klik <strong>Kirim Jawaban</strong>.</li>
+                                <li>Setelah dikirim, jawaban tidak dapat diubah dan akan langsung muncul pembahasannya.</li>
+                                <li>Nilai otomatis dihitung: <code>(Jumlah Benar ÷ 15) × 100</code>.</li>
+                                <li>Di akhir evaluasi kamu akan mendapatkan <strong>Sertifikat Digital</strong>!</li>
+                            </ul>
+                        </div>
+
+                        <div class="max-w-sm mx-auto mb-6 text-left">
+                            <label class="block text-xs font-extrabold text-slate-700 mb-1">Nama Lengkap untuk Sertifikat:</label>
+                            <input id="eval-name-input" type="text" value="${appState.studentName}" placeholder="Ketik nama lengkapmu..." class="w-full px-4 py-2.5 rounded-xl border-2 border-sky-300 focus:border-amber-400 focus:outline-none text-sm font-bold">
+                        </div>
+
+                        <button onclick="startEvaluasi()" class="btn-3d px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 text-white font-nunito font-black text-lg sm:text-xl">
+                            🚀 MULAI EVALUASI SEKARANG
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function startEvaluasi() {
+            const nameInput = document.getElementById('eval-name-input');
+            if (nameInput && nameInput.value.trim()) {
+                appState.studentName = nameInput.value.trim();
+                saveState();
+            }
+            AudioEngine.playSFX('click');
+            evalState = { started: true, currentIdx: 0, selectedOpt: null, locked: false, answers: [], finished: false };
+            renderEvaluasiQuestion(document.getElementById('app-container'));
+        }
+
+        function renderEvaluasiQuestion(container) {
+            if (evalState.finished) {
+                renderEvaluasiResult(container);
+                return;
+            }
+
+            const qObj = EVALUASI_QUESTIONS[evalState.currentIdx];
+            const isCorrectPick = evalState.selectedOpt === qObj.ans;
+
+            container.innerHTML = `
+                <div class="animate-pop max-w-4xl mx-auto">
+                    <div class="card-3d p-5 sm:p-8">
+                        <!-- Indikator Nomor Soal 1-15 -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b-2 border-slate-100">
+                            <span class="bg-sky-100 text-sky-800 font-extrabold text-xs px-3 py-1 rounded-full">
+                                Soal ${evalState.currentIdx + 1} dari 15 • ${qObj.cat}
+                            </span>
+                            <button onclick="AudioEngine.speak('${qObj.q}', true)" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs">
+                                🔊 Bacakan Soal
+                            </button>
+                        </div>
+
+                        <!-- Progress Dots -->
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            ${EVALUASI_QUESTIONS.map((_, idx) => {
+                                const ansRecord = evalState.answers[idx];
+                                let dotCls = 'bg-slate-100 text-slate-500 border-slate-200';
+                                if (idx === evalState.currentIdx) dotCls = 'bg-sky-600 text-white border-sky-800 ring-2 ring-sky-300';
+                                else if (ansRecord) dotCls = ansRecord.isCorrect ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-rose-500 text-white border-rose-600';
+                                return `<span class="w-7 h-7 rounded-lg border text-xs font-black flex items-center justify-center ${dotCls}">${idx + 1}</span>`;
+                            }).join('')}
+                        </div>
+
+                        <!-- Pertanyaan -->
+                        <h3 class="font-nunito font-black text-lg sm:text-2xl text-slate-800 mb-5 leading-snug">
+                            ${evalState.currentIdx + 1}. ${qObj.q}
+                        </h3>
+
+                        <!-- 4 Pilihan Jawaban -->
+                        <div class="space-y-3 mb-6">
+                            ${qObj.opts.map((opt, idx) => {
+                                let optCls = 'bg-white hover:bg-sky-50 border-slate-200 text-slate-800';
+                                if (!evalState.locked && evalState.selectedOpt === idx) {
+                                    optCls = 'bg-sky-100 border-sky-500 text-sky-900 font-bold shadow-sm';
+                                } else if (evalState.locked) {
+                                    if (idx === qObj.ans) optCls = 'bg-emerald-500 border-emerald-700 text-white font-bold';
+                                    else if (idx === evalState.selectedOpt) optCls = 'bg-rose-500 border-rose-700 text-white';
+                                    else optCls = 'bg-slate-50 border-slate-200 text-slate-400';
+                                }
+                                return `
+                                    <button ${evalState.locked ? 'disabled' : ''} onclick="selectEvalOption(${idx})" class="w-full p-4 rounded-2xl border-2 text-left text-sm sm:text-base transition flex items-center gap-3 ${optCls}">
+                                        <span class="w-8 h-8 rounded-xl bg-black/10 flex items-center justify-center font-nunito font-black flex-shrink-0">
+                                            ${String.fromCharCode(65 + idx)}
+                                        </span>
+                                        <span>${opt}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <!-- Pembahasan Setelah Jawaban Dikirim -->
+                        ${evalState.locked ? `
+                            <div class="p-4 rounded-2xl mb-6 border-2 animate-pop ${isCorrectPick ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'}">
+                                <p class="font-nunito font-black text-base mb-1">
+                                    ${isCorrectPick ? '✅ Jawabanmu Benar!' : `❌ Jawaban Kurang Tepat (Kunci: ${String.fromCharCode(65 + qObj.ans)})`}
+                                </p>
+                                <p class="text-xs sm:text-sm"><strong>Pembahasan:</strong> ${qObj.exp}</p>
+                            </div>
+                        ` : ''}
+
+                        <!-- Tombol Kirim / Lanjut -->
+                        <div class="flex justify-end">
+                            ${!evalState.locked ? `
+                                <button onclick="submitEvalAnswer()" class="btn-3d px-6 py-3.5 rounded-2xl bg-sky-600 text-white font-nunito font-black text-base">
+                                    📩 Kirim Jawaban
+                                </button>
+                            ` : `
+                                <button onclick="nextEvalQuestion()" class="btn-3d px-6 py-3.5 rounded-2xl bg-emerald-500 text-white font-nunito font-black text-base">
+                                    ${evalState.currentIdx < 14 ? 'Soal Berikutnya ➡️' : '🏆 Lihat Hasil & Sertifikat'}
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectEvalOption(idx) {
+            if (evalState.locked) return;
+            AudioEngine.playSFX('click');
+            evalState.selectedOpt = idx;
+            renderEvaluasiQuestion(document.getElementById('app-container'));
+        }
+
+        function submitEvalAnswer() {
+            if (evalState.selectedOpt === null) {
+                showToast('Pilih salah satu jawaban A, B, C, atau D terlebih dahulu! 👆');
+                return;
+            }
+            const qObj = EVALUASI_QUESTIONS[evalState.currentIdx];
+            const isCorrect = evalState.selectedOpt === qObj.ans;
+            evalState.locked = true;
+            evalState.answers[evalState.currentIdx] = {
+                qIdx: evalState.currentIdx,
+                picked: evalState.selectedOpt,
+                isCorrect
+            };
+            AudioEngine.playSFX(isCorrect ? 'correct' : 'wrong');
+            renderEvaluasiQuestion(document.getElementById('app-container'));
+        }
+
+        function nextEvalQuestion() {
+            if (evalState.currentIdx < 14) {
+                evalState.currentIdx++;
+                evalState.selectedOpt = null;
+                evalState.locked = false;
+                renderEvaluasiQuestion(document.getElementById('app-container'));
+            } else {
+                evalState.finished = true;
+                renderEvaluasiResult(document.getElementById('app-container'));
+            }
+        }
+
+        function renderEvaluasiResult(container) {
+            const correctCount = evalState.answers.filter(a => a && a.isCorrect).length;
+            const wrongCount = 15 - correctCount;
+            const finalScore = Math.round((correctCount / 15) * 100);
+
+            let predicate = 'Perlu Bimbingan';
+            let badgeColor = 'bg-rose-100 text-rose-800 border-rose-300';
+            let message = 'Tetap semangat! Ayo baca kembali materi sinonim dan antonim lalu coba lagi ya!';
+
+            if (finalScore >= 90) {
+                predicate = 'Sangat Baik';
+                badgeColor = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+                message = 'Luar biasa! Kamu berhasil menyelesaikan misi dengan prestasi gemilang!';
+            } else if (finalScore >= 80) {
+                predicate = 'Baik';
+                badgeColor = 'bg-sky-100 text-sky-800 border-sky-300';
+                message = 'Hebat! Pemahamanmu tentang sinonim dan antonim sudah sangat baik!';
+            } else if (finalScore >= 70) {
+                predicate = 'Cukup';
+                badgeColor = 'bg-amber-100 text-amber-800 border-amber-300';
+                message = 'Bagus! Terus berlatih agar nilaimu semakin sempurna!';
+            }
+
+            AudioEngine.playSFX('win');
+            launchConfetti();
+            markMenuCompleted('evaluasi', 20);
+            if (finalScore >= 80) unlockBadge('Master Sinonim & Antonim');
+
+            const studentDisplayName = appState.studentName || 'Siswa Hebat Kelas V';
+            const todayStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            container.innerHTML = `
+                <div class="animate-pop space-y-6">
+                    <!-- Ringkasan Skor -->
+                    <div class="card-3d p-6 sm:p-8 text-center no-print">
+                        <h2 class="font-nunito font-black text-2xl sm:text-3xl text-slate-800 mb-2">📊 HASIL EVALUASI AKHIR</h2>
+                        <div class="w-32 h-32 mx-auto my-4 rounded-full bg-gradient-to-br from-amber-300 via-yellow-400 to-orange-500 flex flex-col items-center justify-center shadow-xl border-4 border-white">
+                            <span class="font-nunito font-black text-4xl sm:text-5xl text-slate-900">${finalScore}</span>
+                            <span class="text-[11px] font-extrabold uppercase text-slate-800">Nilai Akhir</span>
+                        </div>
+                        <span class="inline-block px-4 py-1.5 rounded-full border-2 font-nunito font-black text-base ${badgeColor} mb-3">
+                            Predikat: ${predicate}
+                        </span>
+                        <div class="flex justify-center gap-6 my-3 text-sm font-bold">
+                            <span class="text-emerald-600">✅ Jawaban Benar: ${correctCount} soal</span>
+                            <span class="text-rose-600">❌ Jawaban Salah: ${wrongCount} soal</span>
+                        </div>
+                        <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-6">${message}</p>
+
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <button onclick="renderEvaluasiIntro(document.getElementById('app-container'))" class="btn-3d px-5 py-3 rounded-2xl bg-sky-600 text-white font-nunito font-black text-sm">
+                                🔄 Ulangi Evaluasi
+                            </button>
+                            <button onclick="window.print()" class="btn-3d px-5 py-3 rounded-2xl bg-amber-400 text-slate-900 font-nunito font-black text-sm">
+                                🖨️ Cetak Sertifikat Digital
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SERTIFIKAT DIGITAL PENGHARGAAN -->
+                    <div class="print-only-area bg-gradient-to-br from-amber-50 via-white to-sky-50 border-8 border-double border-amber-500 rounded-3xl p-6 sm:p-10 text-center shadow-2xl relative overflow-hidden">
+                        <div class="text-4xl mb-2">🏅✨🎓✨🏅</div>
+                        <h3 class="font-nunito font-black text-2xl sm:text-4xl text-sky-800 tracking-wide uppercase">
+                            SERTIFIKAT PETUALANGAN KATA
+                        </h3>
+                        <p class="text-xs sm:text-sm font-bold text-orange-600 tracking-widest uppercase mt-1">
+                            Penghargaan Ketuntasan Belajar Bahasa Indonesia
+                        </p>
+
+                        <p class="text-sm text-slate-600 mt-6">Diberikan dengan bangga kepada:</p>
+                        <div class="my-3 py-2 px-6 inline-block border-b-4 border-sky-600">
+                            <h4 class="font-nunito font-black text-2xl sm:text-4xl text-slate-900">${studentDisplayName}</h4>
+                        </div>
+
+                        <p class="text-xs sm:text-base text-slate-700 max-w-2xl mx-auto mt-3 leading-relaxed">
+                            Telah berhasil menyelesaikan pembelajaran interaktif dan evaluasi pada materi
+                            <strong>"Sinonim dan Antonim"</strong> (Kelas V SD - Fase C) dengan nilai akhir
+                            <strong class="text-sky-700 text-lg">${finalScore}</strong> (Predikat: <strong>${predicate}</strong>).
+                        </p>
+
+                        <div class="mt-8 pt-6 border-t border-amber-200 flex flex-col sm:flex-row items-center justify-around gap-6 text-xs sm:text-sm">
+                            <div>
+                                <p class="text-slate-500">Kuripan, ${todayStr}</p>
+                                <p class="font-bold text-slate-800 mt-1">Guru Kelas V / Pengembang MPI</p>
+                                <p class="font-nunito font-black text-base text-sky-800 mt-6 underline">Sufendi, S.Pd.SD.</p>
+                                <p class="text-slate-600 font-semibold">SDN 2 Kuripan</p>
+                            </div>
+                            <div class="w-24 h-24 rounded-full bg-amber-400/20 border-4 border-amber-500 flex flex-col items-center justify-center text-amber-800 font-nunito font-black rotate-6">
+                                <span class="text-2xl">⭐</span>
+                                <span class="text-[10px]">LULUS MISI</span>
+                                <span class="text-xs">FASE C</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =========================================================================
+           16. MENU 9: PROFIL PENGEMBANG
+           ========================================================================= */
+        function renderProfil(container) {
+            markMenuCompleted('profil', 5);
+            container.innerHTML = `
+                <div class="animate-pop max-w-4xl mx-auto">
+                    <div class="card-3d p-6 sm:p-10">
+                        <div class="text-center mb-6">
+                            <span class="bg-indigo-100 text-indigo-800 font-extrabold text-xs px-3 py-1 rounded-full">MENU 9 • TENTANG PENGEMBANG</span>
+                            <h2 class="font-nunito font-black text-2xl sm:text-3xl text-slate-800 mt-2">👨‍🏫 Profil Pengembang MPI</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                            <!-- Kartu Identitas Guru -->
+                            <div class="p-6 rounded-3xl bg-gradient-to-br from-sky-600 to-indigo-700 text-white text-center shadow-lg">
+                                <div class="w-24 h-24 mx-auto rounded-full bg-white/20 border-4 border-amber-300 flex items-center justify-center text-5xl mb-4 shadow">
+                                    👨‍🏫
+                                </div>
+                                <h3 class="font-nunito font-black text-2xl">Sufendi, S.Pd.SD.</h3>
+                                <p class="text-amber-300 font-bold text-sm mt-1">Guru Sekolah Dasar</p>
+                                <p class="text-sky-100 text-sm mt-0.5">SDN 2 Kuripan</p>
+                                <div class="mt-4 pt-4 border-t border-white/20 text-xs text-sky-100 italic">
+                                    "Semoga media pembelajaran ini dapat membantu siswa belajar Bahasa Indonesia dengan lebih menyenangkan, kreatif, dan bermakna."
+                                </div>
+                            </div>
+
+                            <!-- Tabel Identitas Media -->
+                            <div class="bg-slate-50 p-5 rounded-3xl border-2 border-slate-200">
+                                <h4 class="font-nunito font-black text-lg text-slate-800 mb-3">📘 Identitas Media Pembelajaran</h4>
+                                <div class="space-y-2.5 text-xs sm:text-sm">
+                                    <div class="flex justify-between p-2.5 bg-white rounded-xl border border-slate-200">
+                                        <span class="text-slate-500 font-semibold">Nama MPI</span>
+                                        <span class="font-bold text-sky-700">Petualangan Kata</span>
+                                    </div>
+                                    <div class="flex justify-between p-2.5 bg-white rounded-xl border border-slate-200">
+                                        <span class="text-slate-500 font-semibold">Materi Pokok</span>
+                                        <span class="font-bold text-slate-800">Sinonim dan Antonim</span>
+                                    </div>
+                                    <div class="flex justify-between p-2.5 bg-white rounded-xl border border-slate-200">
+                                        <span class="text-slate-500 font-semibold">Sasaran</span>
+                                        <span class="font-bold text-slate-800">Kelas V SD (Fase C)</span>
+                                    </div>
+                                    <div class="flex justify-between p-2.5 bg-white rounded-xl border border-slate-200">
+                                        <span class="text-slate-500 font-semibold">Mata Pelajaran</span>
+                                        <span class="font-bold text-slate-800">Bahasa Indonesia</span>
+                                    </div>
+                                    <div class="flex justify-between p-2.5 bg-white rounded-xl border border-slate-200">
+                                        <span class="text-slate-500 font-semibold">Satuan Pendidikan</span>
+                                        <span class="font-bold text-orange-600">SDN 2 Kuripan</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =========================================================================
+           17. SISTEM MODAL KUSTOM & TOAST NOTIFICATION (Tanpa alert/confirm)
+           ========================================================================= */
+        function showModal(icon, title, body, actionsHTML = null) {
+            const modal = document.getElementById('custom-modal');
+            document.getElementById('modal-icon').textContent = icon;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').textContent = body;
+            const actionsEl = document.getElementById('modal-actions');
+            actionsEl.innerHTML = actionsHTML || `
+                <button onclick="closeModal()" class="btn-3d px-6 py-2.5 rounded-xl bg-sky-600 text-white font-nunito font-extrabold text-sm">
+                    Baik, Mengerti! 👍
+                </button>
+            `;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            AudioEngine.playSFX('click');
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        function confirmResetProgress() {
+            AudioEngine.playSFX('click');
+            showModal(
+                '🔄',
+                'Reset Progres Belajar?',
+                'Apakah kamu yakin ingin menghapus seluruh bintang, lencana, dan jawaban tersimpan untuk memulai petualangan dari awal?',
+                `
+                    <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-nunito font-extrabold text-sm">
+                        Batal
+                    </button>
+                    <button onclick="executeResetProgress()" class="btn-3d px-5 py-2.5 rounded-xl bg-rose-500 text-white font-nunito font-extrabold text-sm">
+                        Ya, Reset Sekarang
+                    </button>
+                `
+            );
+        }
+
+        function executeResetProgress() {
+            localStorage.removeItem(STORAGE_KEY);
+            appState = JSON.parse(JSON.stringify(defaultState));
+            materiQuizState = {};
+            simState = { sim1Done: false, sim1Choice: null, sim2Done: false, sim2Choice: null, sim3Idx: 0, sim3Mode: 'awal' };
+            praktikumState = { classifications: {}, matches: {}, sentSin: '', sentAnt: '', conclusion: '', submitted: false };
+            lkpdChecked = false;
+            closeModal();
+            updateHeaderStats();
+            navigateTo('splash');
+            showToast('Progres belajar berhasil diatur ulang! 🔄');
+        }
+
+        function showToast(msg) {
+            const existing = document.getElementById('toast-notif');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.id = 'toast-notif';
+            toast.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-white px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-xl border-2 border-amber-400 animate-pop no-print';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentNode) toast.remove();
+            }, 2800);
+        }
+
+        /* =========================================================================
+           18. INISIALISASI SAAT HALAMAN DIMUAT
+           ========================================================================= */
+        window.onload = function () {
+            AudioEngine.loadVoices();
+            navigateTo('splash');
+        };
+    </script>
+</body>
+</html>
